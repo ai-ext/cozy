@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.0/Cozy-Browser-1.0.0-Windows-x64.zip"><img src="./media/windows.png" width="234" alt="Windows x64용 Cozy 1.0.0 ZIP 다운로드"></a>
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.0/Cozy-Browser-1.0.0-macOS-arm64.zip"><img src="./media/macos.png" width="234" alt="macOS Apple Silicon용 Cozy 1.0.0 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.0/Cozy-Browser-1.0.0-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.0 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.0/Cozy-Browser-1.0.0-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.0 ZIP 다운로드"></a>
 </p>
 
 <p align="center">
@@ -69,8 +69,8 @@
 > 이 프로젝트에서 주문 금액과 배송비를 계산하는 코드를 찾아 줘. 무료 배송이 시작되는 금액의 바로 아래, 같은 금액, 바로 위에서 결과가 어떻게 달라지는지 표로 보여 줘.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./media/workspace-dark.png">
-  <img src="./media/workspace-light.png" width="100%" alt="코지 실제 화면. 왼쪽은 프로젝트별 대화, 가운데는 코드 수정 제안과 배송비 비교표, 오른쪽은 프로젝트 파일입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="./media/workspace-dark.webp">
+  <img src="./media/workspace-light.webp" width="100%" alt="코지 실제 화면. 왼쪽은 프로젝트별 대화, 가운데는 코드 수정 제안과 배송비 비교표, 오른쪽은 프로젝트 파일입니다.">
 </picture>
 
 <sub>이 화면과 아래 기능별 GIF는 Cozy 1.0.0에서 촬영했습니다. luna-shop은 가상 프로젝트이며 대화·계정 사용량·작업 상태는 시연용 데이터입니다.</sub>

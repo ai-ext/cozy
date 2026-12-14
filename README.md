@@ -3,8 +3,8 @@
 </p>
 <h1 align="center">Cozy</h1>
 <p align="center">
-  <strong>터미널에서 시작한 대화를 브라우저에서 이어가세요.</strong><br>
-  Codex와 Claude Code의 작업을 한곳에서 보고, 제안받은 코드를 한 줄씩 검토하세요.
+  <strong>터미널 대화를 브라우저에서 이어가세요.</strong><br>
+  Codex와 Claude Code를 한 화면에서 쓰고<br>제안받은 코드를 한 줄씩 검토하세요.
 </p>
 
 <p align="center">
@@ -13,16 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="#설치">설치</a>　·　<a href="#첫-대화">첫 대화</a>　·　<a href="#주요-기능">주요 기능</a>　·　<a href="#업데이트와-문의">업데이트와 문의</a>
+  <a href="#설치">설치</a> · <a href="#첫-대화">첫 대화</a> · <a href="#주요-기능">주요 기능</a> · <a href="#업데이트와-문의">업데이트와 문의</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ai-ext/cozy/raw/refs/heads/main/media/cozy-tour.mp4"><img src="./media/cozy-preview.gif" width="100%" alt="기능 재연. 주문 금액이 3만 원일 때 배송비가 붙는 문제를 발견하고 변경을 검토한 뒤 무료 배송으로 고칩니다."></a>
 </p>
 <p align="center">
-  <strong>30,000원부터 무료인데, 왜 배송비가 붙었을까요?</strong><br>
-  위 장면은 비교 연산자 한 글자를 고치는 과정을 재연한 예시입니다.<br><br>
-  <a href="https://github.com/ai-ext/cozy/raw/refs/heads/main/media/cozy-tour.mp4"><strong>▶ 기능 소개 영상 받기 · 51초 · MP4</strong></a>　·　<a href="https://github.com/ai-ext/cozy/releases/latest">최신 릴리스</a>
+  <strong>3만 원인데 왜 배송비가 붙었을까요?</strong><br>
+  비교 연산자 한 글자를 고치는 과정입니다. (재연)<br><br>
+  <a href="https://github.com/ai-ext/cozy/raw/refs/heads/main/media/cozy-tour.mp4"><strong>▶ 소개 영상 받기 · 51초 MP4</strong></a> · <a href="https://github.com/ai-ext/cozy/releases/latest">최신 릴리스</a>
 </p>
 
 ## 설치

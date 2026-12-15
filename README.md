@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.3/Cozy-Browser-1.0.3-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.3 ZIP 다운로드"></a>
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.3/Cozy-Browser-1.0.3-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.3 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.4/Cozy-Browser-1.0.4-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.4 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.4/Cozy-Browser-1.0.4-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.4 ZIP 다운로드"></a>
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@ cozy
 
 | 순서 | Windows x64 | macOS · Apple Silicon |
 |---|---|---|
-| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.3/Cozy-Browser-1.0.3-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.3/Cozy-Browser-1.0.3-macOS-arm64.zip) |
+| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.4/Cozy-Browser-1.0.4-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.4/Cozy-Browser-1.0.4-macOS-arm64.zip) |
 | 2. 압축 풀기 | ZIP을 오른쪽 클릭하고 **모두 압축 풀기** | Finder에서 ZIP을 두 번 클릭 |
 | 3. 실행 | 폴더 안의 **코지 실행** 바로가기를 두 번 클릭 | 폴더 안의 **코지 실행.command**를 두 번 클릭 |
 
@@ -58,11 +58,11 @@ cozy
 
 개발자 또는 악성 소프트웨어 여부를 확인할 수 없다는 경고라면 다음 순서로 확인하세요.
 
-1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.0.3)에서 받은 ZIP인지 확인하세요.
-2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.3/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
+1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.0.4)에서 받은 ZIP인지 확인하세요.
+2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.4/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
 
    ```sh
-   shasum -a 256 Cozy-Browser-1.0.3-macOS-arm64.zip
+   shasum -a 256 Cozy-Browser-1.0.4-macOS-arm64.zip
    ```
 
 3. 출처를 신뢰하고 값이 일치하면 **시스템 설정 → 개인정보 보호 및 보안**에서 해당 파일의 **그래도 열기** 버튼이 표시되는 경우에만 선택하세요. 버튼이 없다면 보안 설정을 변경하지 말고 위 Homebrew 설치 방법을 확인하세요.
@@ -118,6 +118,20 @@ cozy
 - **+** 를 누르면 현재 프로젝트에 새 대화가 열립니다. 아직 보내지 않은 새 대화가 있으면 그 초안으로 돌아갑니다.
 - **×** 를 누르면 탭만 닫힙니다. 실행 중인 작업은 계속되며 왼쪽 목록에서 다시 열 수 있습니다.
 - 각 대화의 글과 첨부는 따로 보관합니다. 같은 브라우저 탭에서 새로고침해도 열어 둔 대화 탭을 복원합니다.
+
+### 대화 명령 사용하기
+
+입력창에서 `/help`를 열면 현재 대화에서 쓸 수 있는 명령을 찾을 수 있습니다.
+
+| 하고 싶은 일 | 명령 |
+|---|---|
+| 모델·추론 강도·빠른 모드 선택 | `/model` · `/effort` · `/fast` |
+| 계정 연결과 권한 확인 | `/status` · `/permissions` |
+| 변경 사항 검토, 대화 복제·내보내기 | `/review` · `/fork` · `/export` |
+| 최근 서브에이전트 활동으로 이동 | `/agents` |
+| Codex 대화에 연결 앱 추가 | `/apps` |
+
+Claude 계정을 여러 개 사용한다면 새 리뷰를 시작하기 전에 입력창의 선택 계정을 확인하세요. 대화를 복제하면 원래 대화에 고정한 Claude 계정도 유지됩니다.
 
 ### MCP 서버 연결 확인하기
 
@@ -196,7 +210,7 @@ cozy
 <details>
 <summary><strong>작업 화면을 돌아다니는 고양이는 누구인가요?</strong></summary>
 
-모찌입니다. 옆에 표시되는 숫자는 진행 중인 대화 수입니다. 질문이나 승인을 기다리는 대화가 생기면 말풍선이 뜹니다. 모찌를 눌러 해당 요청을 열거나, 잠깐 쉬는 동안 공을 던져 주세요.
+모찌입니다. 옆에 표시되는 숫자는 진행 중인 대화 수입니다. 질문이나 승인을 기다리는 대화가 생기면 말풍선이 뜹니다. 말풍선을 누르면 해당 요청을 열 수 있습니다. 모찌를 **오른쪽 클릭**하면 돌봄 메뉴가 열립니다. 왼쪽 클릭으로 반응을 보거나 드래그해서 옮겨 보세요. 터치 화면에서는 모찌를 짧게 탭하세요.
 
 </details>
 

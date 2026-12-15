@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.0/Cozy-Browser-1.0.0-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.0 ZIP 다운로드"></a>
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.0/Cozy-Browser-1.0.0-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.0 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.1/Cozy-Browser-1.0.1-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.1 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.1/Cozy-Browser-1.0.1-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.1 ZIP 다운로드"></a>
 </p>
 
 <p align="center">
@@ -27,15 +27,49 @@
 
 ## 설치
 
-위 버튼에서 **Cozy 1.0.0**을 받으세요. ZIP에 Node.js가 들어 있어 따로 설치할 필요가 없습니다.
+**Apple Silicon Mac**은 Homebrew 또는 ZIP으로, **Windows x64**는 ZIP으로 설치하세요. 두 방식 모두 Node.js가 포함되어 있습니다.
+
+### macOS · Homebrew
+
+터미널에서 아래 명령을 순서대로 실행하세요. 첫 두 줄은 처음 설치할 때만 필요합니다.
+
+```sh
+brew tap ai-ext/cozy https://github.com/ai-ext/cozy.git
+brew install ai-ext/cozy/cozy
+cozy
+```
+
+이 저장소에서 관리하는 [설치 파일](./Formula/cozy.rb)이 Mac용 ZIP의 SHA-256을 확인합니다. 다음부터는 터미널에서 `cozy`를 실행하세요.
+
+### Windows · macOS ZIP
 
 | 순서 | Windows x64 | macOS · Apple Silicon |
 |---|---|---|
-| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.0/Cozy-Browser-1.0.0-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.0/Cozy-Browser-1.0.0-macOS-arm64.zip) |
+| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.1/Cozy-Browser-1.0.1-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.1/Cozy-Browser-1.0.1-macOS-arm64.zip) |
 | 2. 압축 풀기 | ZIP을 오른쪽 클릭하고 **모두 압축 풀기** | Finder에서 ZIP을 두 번 클릭 |
 | 3. 실행 | 폴더 안의 **코지 실행** 바로가기를 두 번 클릭 | 폴더 안의 **코지 실행.command**를 두 번 클릭 |
 
 기본 브라우저에 코지가 열립니다. **사용하는 동안 실행 창은 열어 두세요.** 종료하려면 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>를 누르세요.
+
+<details>
+<summary><strong>Mac에서 처음 열 때 경고가 나오나요?</strong></summary>
+
+코지 ZIP은 Apple 공증을 받지 않았습니다. **파일이 손상되었거나 Mac을 손상시킨다는 경고라면 실행을 중단하세요.**
+
+개발자 또는 악성 소프트웨어 여부를 확인할 수 없다는 경고라면 다음 순서로 확인하세요.
+
+1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.0.1)에서 받은 ZIP인지 확인하세요.
+2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.1/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
+
+   ```sh
+   shasum -a 256 Cozy-Browser-1.0.1-macOS-arm64.zip
+   ```
+
+3. 출처를 신뢰하고 값이 일치하면 **시스템 설정 → 개인정보 보호 및 보안**에서 해당 파일의 **그래도 열기** 버튼이 표시되는 경우에만 선택하세요. 버튼이 없다면 보안 설정을 변경하지 말고 위 Homebrew 설치 방법을 확인하세요.
+
+[Apple의 Mac 앱 실행 안내](https://support.apple.com/ko-kr/102445)
+
+</details>
 
 <details>
 <summary><strong>브라우저가 열리지 않나요?</strong></summary>
@@ -110,7 +144,13 @@
 | 테스트가 실패했어요 | **작업 실행**에서 테스트를 돌리고 출력을 다음 요청에 첨부하세요. |
 | GitHub Actions가 실패했어요 | **GitHub → Actions → 이 실패 분석**에서 봇이 짚은 로그를 살펴보세요. **수정 작업 시작**으로 별도 worktree에서 수정을 이어갈 수 있습니다. |
 
-> **봇과 보드는 실험적 기능입니다.** 설정 → 실험적 기능에서 개선 중인 부분을 확인할 수 있습니다.
+### Claude Code Mode
+
+**설정 → 실험적 기능**에서 Claude Code의 기본값을 유지하거나, Code Mode를 끄거나, 켜도록 요청할 수 있습니다. 선택은 다음 Claude 요청부터 적용됩니다. 읽기 전용·분석 전용 요청에는 적용되지 않습니다.
+
+이전 대화를 이어갈 수 없으면 오류 원문을 먼저 확인하세요. Claude가 압축을 권한 경우에만 `/compact`를 입력하거나 이전 모델로 돌아가 보세요. 코지가 실패한 요청을 자동으로 다시 보내지는 않습니다.
+
+> 봇과 보드의 개선 중인 부분도 **설정 → 실험적 기능**에서 확인할 수 있습니다.
 
 <details>
 <summary><strong>작업 화면을 돌아다니는 고양이는 누구인가요?</strong></summary>
@@ -122,7 +162,8 @@
 ## 업데이트와 문의
 
 - **업데이트 확인**　**설정 → 업데이트 → 업데이트 확인**에서 이 저장소의 정식 릴리스를 확인하세요. **새 버전 열기**로 ZIP을 받거나 [최신 릴리스](https://github.com/ai-ext/cozy/releases/latest)의 **Assets**에서 파일을 고를 수 있습니다.
-- **새 버전 설치**　기존 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 코지를 종료하고 새 ZIP을 **새 폴더**에 풀어 실행하세요. 같은 컴퓨터의 같은 사용자 계정에서는 대화와 설정을 이어서 씁니다.
+- **Homebrew 업데이트**　코지를 종료하고 `brew update`와 `brew upgrade ai-ext/cozy/cozy`를 차례로 실행한 뒤 `cozy`로 다시 여세요.
+- **ZIP 업데이트**　기존 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 코지를 종료하고 새 ZIP을 **새 폴더**에 풀어 실행하세요. 같은 컴퓨터의 같은 사용자 계정에서는 대화와 설정을 이어서 씁니다.
 - **버그 신고와 기능 제안**　[Issues](https://github.com/ai-ext/cozy/issues)에 남겨 주세요. 오류를 알릴 때는 **설정 → 정보 → 버전 정보 복사**로 가져온 버전과 운영체제, 재현 순서를 적어 주세요. 공개 글에 화면이나 로그를 첨부하기 전에 개인 정보와 비밀값을 가려 주세요.
 
 <p align="center"><img src="./media/cozy-release.webp" width="118" alt=""></p>

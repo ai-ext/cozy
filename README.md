@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.4/Cozy-Browser-1.0.4-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.4 ZIP 다운로드"></a>
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.4/Cozy-Browser-1.0.4-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.4 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.5 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.5 ZIP 다운로드"></a>
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@ cozy
 
 | 순서 | Windows x64 | macOS · Apple Silicon |
 |---|---|---|
-| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.4/Cozy-Browser-1.0.4-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.4/Cozy-Browser-1.0.4-macOS-arm64.zip) |
+| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-macOS-arm64.zip) |
 | 2. 압축 풀기 | ZIP을 오른쪽 클릭하고 **모두 압축 풀기** | Finder에서 ZIP을 두 번 클릭 |
 | 3. 실행 | 폴더 안의 **코지 실행** 바로가기를 두 번 클릭 | 폴더 안의 **코지 실행.command**를 두 번 클릭 |
 
@@ -58,11 +58,11 @@ cozy
 
 개발자 또는 악성 소프트웨어 여부를 확인할 수 없다는 경고라면 다음 순서로 확인하세요.
 
-1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.0.4)에서 받은 ZIP인지 확인하세요.
-2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.4/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
+1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.0.5)에서 받은 ZIP인지 확인하세요.
+2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.5/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
 
    ```sh
-   shasum -a 256 Cozy-Browser-1.0.4-macOS-arm64.zip
+   shasum -a 256 Cozy-Browser-1.0.5-macOS-arm64.zip
    ```
 
 3. 출처를 신뢰하고 값이 일치하면 **시스템 설정 → 개인정보 보호 및 보안**에서 해당 파일의 **그래도 열기** 버튼이 표시되는 경우에만 선택하세요. 버튼이 없다면 보안 설정을 변경하지 말고 위 Homebrew 설치 방법을 확인하세요.
@@ -127,15 +127,29 @@ cozy
 |---|---|
 | 모델·추론 강도·빠른 모드 선택 | `/model` · `/effort` · `/fast` |
 | 계정 연결과 권한 확인 | `/status` · `/permissions` |
+| MCP 서버 등록과 연결 확인 | `/mcp` |
 | 변경 사항 검토, 대화 복제·내보내기 | `/review` · `/fork` · `/export` |
 | 최근 서브에이전트 활동으로 이동 | `/agents` |
 | Codex 대화에 연결 앱 추가 | `/apps` |
 
 Claude 계정을 여러 개 사용한다면 새 리뷰를 시작하기 전에 입력창의 선택 계정을 확인하세요. 대화를 복제하면 원래 대화에 고정한 Claude 계정도 유지됩니다.
 
-### MCP 서버 연결 확인하기
+### MCP 서버 추가와 연결 확인
 
-대화 입력창에 `/mcp`를 입력하세요. 사용 중인 계정의 서버를 검색하고 상태를 새로 고칠 수 있습니다.
+대화 입력창에 `/mcp`를 입력하고 **MCP 서버 관리**를 누르세요. **설정 → MCP**에서도 같은 화면을 열 수 있습니다.
+
+1. Claude 또는 Codex를 고르고 **저장 범위**를 선택하세요.
+2. 서버 이름과 서버 하나의 설정 JSON을 입력한 뒤 **MCP 추가**를 누르세요.
+3. 새 대화에서 `/mcp`를 열어 연결 상태를 확인하세요.
+
+| 저장 범위 | 어디에 적용되나요? |
+|---|---|
+| 사용자 전체 | 선택한 도구의 모든 계정과 프로젝트에서 사용합니다. |
+| 선택 계정 | 코지에 별도로 추가한 계정 하나에 적용합니다. 현재 대화의 계정은 바뀌지 않습니다. |
+| 현재 프로젝트 | 프로젝트 설정에 저장합니다. 팀에 공유될 수 있으니 비밀값을 넣지 마세요. |
+| 현재 프로젝트 · 이 컴퓨터 | Claude에서 선택한 계정으로 이 프로젝트에서만 사용합니다. |
+
+신뢰하는 서버만 등록하세요. 프로젝트 설정은 별도 승인이나 신뢰 설정이 필요할 수 있습니다.
 
 | 상태 | 다음 단계 |
 |---|---|
@@ -211,6 +225,11 @@ Claude 계정을 여러 개 사용한다면 새 리뷰를 시작하기 전에 �
 <summary><strong>작업 화면을 돌아다니는 고양이는 누구인가요?</strong></summary>
 
 모찌입니다. 옆에 표시되는 숫자는 진행 중인 대화 수입니다. 질문이나 승인을 기다리는 대화가 생기면 말풍선이 뜹니다. 말풍선을 누르면 해당 요청을 열 수 있습니다. 모찌를 **오른쪽 클릭**하면 돌봄 메뉴가 열립니다. 왼쪽 클릭으로 반응을 보거나 드래그해서 옮겨 보세요. 터치 화면에서는 모찌를 짧게 탭하세요.
+
+돌봄 메뉴의 **던지기**에서 모드를 바꿀 수 있습니다.
+
+- **보통**은 빠르게 끌어도 놓은 자리에 멈춥니다.
+- **거칠게**는 손을 놓는 속도에 따라 멀리 날아갑니다. 벽에 부딪히면 되돌아오고 착지할 때 한 번 튑니다. 잠깐 멈췄다 놓으면 가볍게 내려앉습니다.
 
 </details>
 

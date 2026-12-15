@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.2/Cozy-Browser-1.0.2-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.2 ZIP 다운로드"></a>
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.2/Cozy-Browser-1.0.2-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.2 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.3/Cozy-Browser-1.0.3-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.3 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.3/Cozy-Browser-1.0.3-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.3 ZIP 다운로드"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 
 ## 설치
 
-**Apple Silicon Mac**은 Homebrew 또는 ZIP으로, **Windows x64**는 ZIP으로 설치하세요. 두 방식 모두 Node.js가 포함되어 있습니다.
+**Apple Silicon Mac**은 Homebrew 또는 ZIP으로, **Windows x64**는 ZIP으로 설치하세요. 두 방식 모두 Node.js와 인계 도우미·CI 로그 분석에 필요한 실행 파일을 포함합니다. ZIP은 폴더 전체를 풀어 사용하세요.
 
 ### macOS · Homebrew
 
@@ -45,7 +45,7 @@ cozy
 
 | 순서 | Windows x64 | macOS · Apple Silicon |
 |---|---|---|
-| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.2/Cozy-Browser-1.0.2-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.2/Cozy-Browser-1.0.2-macOS-arm64.zip) |
+| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.3/Cozy-Browser-1.0.3-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.3/Cozy-Browser-1.0.3-macOS-arm64.zip) |
 | 2. 압축 풀기 | ZIP을 오른쪽 클릭하고 **모두 압축 풀기** | Finder에서 ZIP을 두 번 클릭 |
 | 3. 실행 | 폴더 안의 **코지 실행** 바로가기를 두 번 클릭 | 폴더 안의 **코지 실행.command**를 두 번 클릭 |
 
@@ -58,11 +58,11 @@ cozy
 
 개발자 또는 악성 소프트웨어 여부를 확인할 수 없다는 경고라면 다음 순서로 확인하세요.
 
-1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.0.2)에서 받은 ZIP인지 확인하세요.
-2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.2/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
+1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.0.3)에서 받은 ZIP인지 확인하세요.
+2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.3/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
 
    ```sh
-   shasum -a 256 Cozy-Browser-1.0.2-macOS-arm64.zip
+   shasum -a 256 Cozy-Browser-1.0.3-macOS-arm64.zip
    ```
 
 3. 출처를 신뢰하고 값이 일치하면 **시스템 설정 → 개인정보 보호 및 보안**에서 해당 파일의 **그래도 열기** 버튼이 표시되는 경우에만 선택하세요. 버튼이 없다면 보안 설정을 변경하지 말고 위 Homebrew 설치 방법을 확인하세요.
@@ -110,6 +110,28 @@ cozy
 <sub>이 화면과 아래 기능별 GIF는 Cozy 1.0.0에서 촬영했습니다. luna-shop은 가상 프로젝트이며 대화·계정 사용량·작업 상태는 시연용 데이터입니다.</sub>
 
 ## 주요 기능
+
+### 여러 대화를 탭으로 오가기
+
+왼쪽 목록에서 대화를 열면 화면 상단에 탭이 생깁니다. 다른 대화에서 답을 기다리는 동안에도 탭을 전환해 글을 쓰고 파일을 첨부할 수 있습니다.
+
+- **+** 를 누르면 현재 프로젝트에 새 대화가 열립니다. 아직 보내지 않은 새 대화가 있으면 그 초안으로 돌아갑니다.
+- **×** 를 누르면 탭만 닫힙니다. 실행 중인 작업은 계속되며 왼쪽 목록에서 다시 열 수 있습니다.
+- 각 대화의 글과 첨부는 따로 보관합니다. 같은 브라우저 탭에서 새로고침해도 열어 둔 대화 탭을 복원합니다.
+
+### MCP 서버 연결 확인하기
+
+대화 입력창에 `/mcp`를 입력하세요. 사용 중인 계정의 서버를 검색하고 상태를 새로 고칠 수 있습니다.
+
+| 상태 | 다음 단계 |
+|---|---|
+| 연결됨 | 인증을 반복할 필요가 없습니다. |
+| 인증 필요 | **인증**을 눌러 브라우저에서 완료하세요. Windows의 Claude 인증 창은 완료될 때까지 열어 두세요. |
+| 실행 파일 없음 | 서버 설정에 적힌 실행 파일의 설치 위치를 확인하세요. |
+| 프로젝트에서 꺼짐 · 승인 필요 | Claude Code에서 해당 프로젝트의 서버 사용 여부를 확인하세요. |
+
+브라우저 인증이 끝나면 코지가 연결을 다시 확인합니다. 자동으로 돌아오지 않고 Claude Code가 콜백 주소를 요청할 때만 해당 서버의 입력칸을 사용하세요. 콜백 주소에는 인증 정보가 포함될 수 있으므로 대화나 공개 이슈에 붙여 넣지 마세요.
+
 
 ### 파일을 찾아 대화에 첨부하기
 

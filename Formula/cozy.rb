@@ -1,9 +1,9 @@
 class Cozy < Formula
   desc "Local browser workspace for Claude Code and Codex"
   homepage "https://github.com/ai-ext/cozy"
-  version "1.0.2"
+  version "1.0.3"
   url "https://github.com/ai-ext/cozy/releases/download/v#{version}/Cozy-Browser-#{version}-macOS-arm64.zip"
-  sha256 "0b942cc8ade784cb019c622f5a9fcdf34fbd7651c5849b70e67534d614eea274"
+  sha256 "622c7e43c134804f74e04d25ddadb1eb93efb326786708b5e3b6aa89762f532a"
 
   depends_on arch: :arm64
   depends_on :macos

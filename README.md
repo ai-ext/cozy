@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.1/Cozy-Browser-1.0.1-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.1 ZIP 다운로드"></a>
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.1/Cozy-Browser-1.0.1-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.1 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.2/Cozy-Browser-1.0.2-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.2 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.2/Cozy-Browser-1.0.2-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.2 ZIP 다운로드"></a>
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@ cozy
 
 | 순서 | Windows x64 | macOS · Apple Silicon |
 |---|---|---|
-| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.1/Cozy-Browser-1.0.1-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.1/Cozy-Browser-1.0.1-macOS-arm64.zip) |
+| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.2/Cozy-Browser-1.0.2-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.2/Cozy-Browser-1.0.2-macOS-arm64.zip) |
 | 2. 압축 풀기 | ZIP을 오른쪽 클릭하고 **모두 압축 풀기** | Finder에서 ZIP을 두 번 클릭 |
 | 3. 실행 | 폴더 안의 **코지 실행** 바로가기를 두 번 클릭 | 폴더 안의 **코지 실행.command**를 두 번 클릭 |
 
@@ -58,11 +58,11 @@ cozy
 
 개발자 또는 악성 소프트웨어 여부를 확인할 수 없다는 경고라면 다음 순서로 확인하세요.
 
-1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.0.1)에서 받은 ZIP인지 확인하세요.
-2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.1/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
+1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.0.2)에서 받은 ZIP인지 확인하세요.
+2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.2/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
 
    ```sh
-   shasum -a 256 Cozy-Browser-1.0.1-macOS-arm64.zip
+   shasum -a 256 Cozy-Browser-1.0.2-macOS-arm64.zip
    ```
 
 3. 출처를 신뢰하고 값이 일치하면 **시스템 설정 → 개인정보 보호 및 보안**에서 해당 파일의 **그래도 열기** 버튼이 표시되는 경우에만 선택하세요. 버튼이 없다면 보안 설정을 변경하지 말고 위 Homebrew 설치 방법을 확인하세요.
@@ -146,9 +146,28 @@ cozy
 
 ### Claude Code Mode
 
-**설정 → 실험적 기능**에서 Claude Code의 기본값을 유지하거나, Code Mode를 끄거나, 켜도록 요청할 수 있습니다. 선택은 다음 Claude 요청부터 적용됩니다. 읽기 전용·분석 전용 요청에는 적용되지 않습니다.
+**설정 → 실험적 기능**에서 **CLI 기본값 유지**, **끄기**, **켜기 요청** 중 하나를 선택하세요. 다음 요청부터 적용되며 Claude Code의 전역 설정은 바뀌지 않습니다. 읽기 전용·계획·분석 전용 요청에서는 Code Mode를 끕니다.
 
-이전 대화를 이어갈 수 없으면 오류 원문을 먼저 확인하세요. Claude가 압축을 권한 경우에만 `/compact`를 입력하거나 이전 모델로 돌아가 보세요. 코지가 실패한 요청을 자동으로 다시 보내지는 않습니다.
+**켜기 요청**은 코지가 Claude Code에 보내는 설정입니다. Claude가 어떻게 응답했는지는 대화의 상태 표시를 눌러 확인하세요.
+
+| 상태 | 의미 |
+|---|---|
+| REPL 도구 제공 | Claude가 이 요청에서 사용할 수 있는 도구 목록에 REPL을 포함했습니다. |
+| 사용 확인 | Claude가 이 대화에서 REPL을 실제로 호출했습니다. 작업 결과는 답변에서 확인하세요. |
+| 일반 도구로 실행 | Claude가 일반 도구로 진행한다고 안내했습니다. |
+| 확인 안 됨 | 실제 사용 여부를 판단할 정보가 부족합니다. 대화가 정상적으로 이어져도 표시될 수 있습니다. |
+
+<details>
+<summary><strong>버전과 모델 확인 · 기존 대화 이어가기</strong></summary>
+
+코지는 설치된 CLI 버전과 대화에서 선택한 모델, Claude가 응답에 기록한 모델을 구분해 표시합니다. 모델 별칭이나 확인되지 않은 모델은 호환된다고 가정하지 않습니다.
+
+- [Claude Code의 기본 요구사항](https://code.claude.com/docs/en/code-mode#requirements)은 네이티브 빌드 2.1.323 이상입니다. Windows에는 Git for Windows가 필요합니다. 코지는 비대화형으로 Claude Code를 실행하므로 최신 버전을 권장합니다.
+- 공식 문서에 명시된 모델은 Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2입니다. CLI 버전, 계정, 연결 방식, 조직 정책에 따라 달라질 수 있습니다.
+- 기존 Code Mode 대화는 가급적 같은 모델·연결과 켜기 설정으로 이어가세요. [Claude Code 2.1.339 이후](https://github.com/anthropics/claude-code/releases/tag/v2.1.339)에는 모드를 끈 상태로 재개하면 일반 도구로 영구 전환되는 경우가 있습니다.
+- 대화가 재개되지 않으면 오류 원문을 확인하세요. Claude가 압축을 권한 경우 `/compact`를 보내거나 이전 모델로 돌아갈 수 있습니다. 코지가 실패한 요청을 자동으로 다시 보내지는 않습니다.
+
+</details>
 
 > 봇과 보드의 개선 중인 부분도 **설정 → 실험적 기능**에서 확인할 수 있습니다.
 

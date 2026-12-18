@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./media/cozy.webp" alt="" width="94">
+  <img src="./media/cozy.webp" alt="갈피, 코지의 대표 캐릭터" width="94">
 </p>
 <h1 align="center">Cozy</h1>
 <p align="center"><a href="./README.md">English</a> · <strong>한국어</strong></p>
@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.0.5 ZIP 다운로드"></a>
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.0.5 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.1.0 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.1.0 ZIP 다운로드"></a>
 </p>
 
 <p align="center">
@@ -38,9 +38,9 @@
 
 ## 설치
 
-| 운영체제 | 설치 방법 | 1.0.5 확인 범위 |
+| 운영체제 | 설치 방법 | 1.1.0 확인 범위 |
 |---|---|---|
-| macOS · Apple Silicon | Homebrew 또는 ZIP | ZIP 실행, Homebrew 업데이트와 실행 |
+| macOS · Apple Silicon | Homebrew 또는 ZIP | ZIP 실행과 버전 이력 표시 확인 |
 | Windows x64 | ZIP | ZIP 구성, 실행 파일과 바로가기 검사. Windows 실기기 실행은 미확인 |
 
 두 ZIP에는 코지를 실행할 Node.js가 포함됩니다. 대화에 사용할 AI 도구는 [첫 대화](#첫-대화)에서 연결하세요.
@@ -57,15 +57,21 @@ cozy
 
 이 저장소에서 관리하는 [설치 파일](./Formula/cozy.rb)이 Mac용 ZIP의 SHA-256을 확인합니다. 다음부터는 터미널에서 `cozy`를 실행하세요.
 
+Homebrew가 별도 신뢰 확인을 요청하면 [Formula](./Formula/cozy.rb)의 다운로드 주소와 체크섬을 검토하세요. 신뢰하기로 했다면 `brew trust ai-ext/cozy/cozy`를 실행한 뒤 설치를 다시 시도할 수 있습니다.
+
 ### Windows · macOS ZIP
 
 | 순서 | Windows x64 | macOS · Apple Silicon |
 |---|---|---|
-| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-macOS-arm64.zip) |
+| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip) |
 | 2. 압축 풀기 | ZIP을 오른쪽 클릭하고 **모두 압축 풀기** | Finder에서 ZIP을 두 번 클릭 |
-| 3. 실행 | 폴더 안의 **코지 실행** 바로가기를 두 번 클릭 | 폴더 안의 **코지 실행.command**를 두 번 클릭 |
+| 3. 실행 | 폴더 안의 **코지 실행** 바로가기를 두 번 클릭 | 폴더 안에서 갈피 아이콘의 **코지.app**를 두 번 클릭. 실행 로그가 필요하면 **코지 실행.command** 사용 |
 
-기본 브라우저에 코지가 열립니다. **사용하는 동안 실행 창은 열어 두세요.** 창이 뜨지 않거나 Mac에서 경고가 나오면 [설치와 실행](#설치와-실행)을 확인하세요. 종료하려면 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>를 누르세요.
+기본 브라우저에 코지가 열립니다. **압축을 푼 폴더 전체를 함께 보관하세요.** Mac의 코지.app은 같은 폴더의 파일을 이용해 백그라운드로 실행합니다. 종료하려면 해당 폴더에서 터미널을 열고 `./node . --stop`을 실행하세요. Windows 바로가기나 Mac 명령 파일을 쓸 때는 실행 창을 열어 두고, 끝낼 때 <kbd>Ctrl</kbd> + <kbd>C</kbd>를 누르세요. 브라우저가 열리지 않거나 Mac에서 경고가 나오면 [설치와 실행](#설치와-실행)을 확인하세요.
+
+## 1.1.0에서 달라진 점
+
+앱 대표 아이콘이 갈피로 바뀌었습니다. 내 그림을 펫으로 가져오고, 모찌의 활발함을 고르거나 도구와 콤보가 있는 줘 패기 모드로 놀 수 있습니다. 메인 답변 뒤에도 서브에이전트가 계속 일하며, 인계 연결은 파일을 실제로 작성한 대화를 찾습니다. 전체 목록은 [버전 변경 이력](https://github.com/ai-ext/cozy/releases/tag/v1.1.0)에서 확인하세요. 아래 그림과 녹화에는 원래 촬영 버전 표시를 유지했습니다.
 
 ## 첫 대화
 
@@ -127,6 +133,8 @@ cozy
 
 **에이전트 팀**을 열면 작업실에 모인 슬라임이 각 에이전트의 상태를 보여 줍니다. 슬라임을 선택해 맡은 일과 대화를 확인하세요.
 
+Claude가 백그라운드 서브에이전트를 실행하면 입력창 안내 줄에 실행 수가 표시됩니다. 목록을 열어 작업을 확인하거나 하나만 중지하고 나머지는 계속 진행할 수 있습니다. 완료된 결과는 해당 답변의 활동에서 다시 열 수 있습니다. 코지가 다시 시작되면 끝나지 않은 작업은 중단 상태로 표시합니다.
+
 <img src="./media/team.gif" width="100%" alt="작업실에서 움직이는 슬라임을 선택해 에이전트의 역할과 작업 상태를 확인하는 모습">
 
 ### 작업을 이어가는 다른 방법
@@ -161,12 +169,16 @@ Claude 계정을 여러 개 사용한다면 새 리뷰를 시작하기 전에 �
 
 | 모드 | 빠르게 끌어 놓으면 | 원하는 곳에 놓으려면 |
 |---|---|---|
-| **보통** · 기본값 | 놓은 곳에서 멈춰요. | 원하는 위치에서 바로 놓으세요. |
+| **보통** · 기본값 | 짧게 착지한 뒤 놓은 곳에 머물러요. | 원하는 위치에서 바로 놓으세요. |
 | **거칠게** | 빠를수록 멀리 날아가요. 벽에서는 되돌아오고 착지할 때 한 번 튀어요. | 잠시 멈췄다가 놓으세요. |
 
 <p align="center"><img src="./media/mochi-throw.gif" width="100%" alt="같은 위치에서 모찌를 끌어 놓습니다. 보통에서는 바로 멈추고, 거칠게에서는 더 멀리 날아갑니다."></p>
 
 <sub>Cozy 1.0.5에서 같은 출발점과 속도로 보통, 거칠게 순서로 비교했습니다. 버튼이나 글을 가리면 모찌가 조금 비켜날 수 있습니다.</sub>
+
+**오른쪽 클릭 → 활발함**에서 얌전·보통·활발을 고르세요. 쉬는 동안 하품·그루밍·우다다·꼬리 쫓기를 합니다. **줘 패기 모드**에서는 여섯 가지 도구, 콤보와 30초 타임어택을 즐길 수 있고, Esc를 누르면 쓰다듬기로 돌아갑니다. 동작 줄이기를 켜면 추가 움직임을 줄입니다.
+
+펫 창의 **펫 고르기 → 새 펫 가져오기**에서 PNG·JPEG·WebP 그림을 올리면 나만의 펫이 됩니다. 얼굴 위치를 찍거나 포즈 시트를 올리고, **AI로 포즈 만들기**를 요청할 수도 있습니다. AI 포즈 제작은 그림을 선택한 대화 도구로 보내며, 결과는 확인 후 적용합니다. 가져온 펫은 이 컴퓨터에 저장합니다. 그림 한 장으로 만든 동작은 근사치여서 어색할 수 있고 소품 위치가 맞지 않을 수 있습니다.
 
 크기는 돌봄 메뉴에서 따로 고릅니다. **설정 → 펫·팀 화면**에서는 이름과 소리, 작업 화면에 표시할지를 바꿀 수 있습니다.
 
@@ -176,7 +188,8 @@ Claude 계정을 여러 개 사용한다면 새 리뷰를 시작하기 전에 �
 
 1. 대화 입력창에 `/mcp`를 입력하고 **MCP 서버 관리**를 누르세요. **설정 → MCP**에서도 열 수 있습니다.
 2. 도구와 **저장 범위**를 고르세요. 선택 계정으로 저장할 때는 코지에 등록한 계정 중 하나를 지정하세요.
-3. 서버 이름과 서버 하나의 설정 JSON을 입력하고 **MCP 추가**를 누르세요. 새 대화에서 `/mcp`를 열어 연결 상태를 확인하세요.
+3. 서버 이름과 서버 URL을 입력하거나 서버 하나의 설정 JSON을 입력하고 **MCP 추가**를 누르세요.
+4. 사용할 계정을 고른 뒤 **연결 확인·인증**을 누르세요. 인증을 취소하고 다시 시도할 수 있습니다. 대화에서 `/mcp`를 열어 실제 사용할 도구를 확인하세요.
 
 | 저장 범위 | 사용할 곳 | 저장 위치와 공유 범위 |
 |---|---|---|
@@ -198,6 +211,8 @@ Claude 계정을 여러 개 사용한다면 새 리뷰를 시작하기 전에 �
 
 </details>
 
+Slack은 Claude의 공식 Slack 플러그인으로 연결하세요. Codex는 미리 등록한 OAuth 앱이 필요할 수 있으니 코지의 Slack 연결 안내를 따르세요. URL을 넣는 것만으로 Slack 앱 등록이나 로그인이 완료되지는 않습니다.
+
 사용자 설정 폴더를 직접 분리했다면 다른 폴더에는 같은 설정이 자동으로 생기지 않습니다. 서버 등록과 로그인은 별개입니다. 계정마다 인증을 요청하거나 프로젝트 승인이 필요할 수 있습니다. [연결 상태별 해결 방법](#mcp-연결)을 확인하세요.
 
 ## Claude Code Mode
@@ -218,8 +233,8 @@ Claude 계정을 여러 개 사용한다면 새 리뷰를 시작하기 전에 �
 
 코지는 설치된 CLI 버전과 대화에서 선택한 모델, Claude가 응답에 기록한 모델을 구분해 표시합니다. 모델 별칭이나 확인되지 않은 모델은 호환된다고 가정하지 않습니다.
 
-- [Claude Code의 기본 요구사항](https://code.claude.com/docs/en/code-mode#requirements)은 네이티브 빌드 2.1.323 이상입니다. Windows에는 Git for Windows가 필요합니다. 코지는 비대화형으로 Claude Code를 실행하므로 최신 버전을 권장합니다.
-- 공식 문서에 명시된 모델은 Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2입니다. CLI 버전, 계정, 연결 방식, 조직 정책에 따라 달라질 수 있습니다.
+- 현재 [Claude Code Mode 요구사항](https://code.claude.com/docs/en/code-mode#requirements)을 확인하고 Claude Code를 업데이트한 뒤 켜세요. Windows에는 Git for Windows도 필요합니다.
+- **설정 → 일반 → 도구 점검**과 대화에서 설치된 CLI와 선택 모델을 확인하세요. 사용 가능 여부는 CLI 버전, 계정, 연결 방식, 조직 정책에 따라 달라질 수 있습니다.
 - 기존 Code Mode 대화는 가급적 같은 모델·연결과 켜기 설정으로 이어가세요. [Claude Code 2.1.339 이후](https://github.com/anthropics/claude-code/releases/tag/v2.1.339)에는 모드를 끈 상태로 재개하면 일반 도구로 영구 전환되는 경우가 있습니다.
 - 대화가 재개되지 않으면 오류 원문을 확인하세요. Claude가 압축을 권한 경우 `/compact`를 보내거나 이전 모델로 돌아갈 수 있습니다. 코지가 실패한 요청을 자동으로 다시 보내지는 않습니다.
 
@@ -231,11 +246,11 @@ Claude 계정을 여러 개 사용한다면 새 리뷰를 시작하기 전에 �
 
 - **업데이트 확인**　**설정 → 업데이트 → 업데이트 확인**에서 이 저장소의 정식 릴리스를 확인하세요. **새 버전 열기**로 ZIP을 받거나 [최신 릴리스](https://github.com/ai-ext/cozy/releases/latest)의 **Assets**에서 파일을 고를 수 있습니다.
 - **Homebrew 업데이트**　코지를 종료하고 `brew update`와 `brew upgrade ai-ext/cozy/cozy`를 차례로 실행한 뒤 `cozy`로 다시 여세요.
-- **ZIP 업데이트**　기존 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 코지를 종료하고 새 ZIP을 **새 폴더**에 풀어 실행하세요. 같은 컴퓨터의 같은 사용자 계정에서는 대화와 설정을 이어서 씁니다.
+- **ZIP 업데이트**　기존 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 코지를 종료하고(Mac 백그라운드 앱은 기존 폴더에서 `./node . --stop` 실행) 새 ZIP을 **새 폴더**에 풀어 실행하세요. 같은 컴퓨터의 같은 사용자 계정에서는 대화와 설정을 이어서 씁니다.
 
 ## 제거
 
-진행 중인 작업을 마치고 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 코지를 종료하세요.
+진행 중인 작업을 마치고 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 코지를 종료하세요. Mac 백그라운드 앱은 기존 폴더에서 `./node . --stop`으로 종료합니다.
 
 - **Homebrew**로 설치했다면 `brew uninstall ai-ext/cozy/cozy`를 실행하세요.
 - **ZIP**으로 설치했다면 압축을 풀었던 코지 실행 폴더만 삭제하세요. 작업 중인 프로젝트 폴더는 그대로 두세요.
@@ -266,11 +281,11 @@ Claude 계정을 여러 개 사용한다면 새 리뷰를 시작하기 전에 �
 
 개발자 또는 악성 소프트웨어 여부를 확인할 수 없다는 경고라면 다음 순서로 확인하세요.
 
-1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.0.5)에서 받은 ZIP인지 확인하세요.
-2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.5/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
+1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.1.0)에서 받은 ZIP인지 확인하세요.
+2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.1.0/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
 
    ```sh
-   shasum -a 256 Cozy-Browser-1.0.5-macOS-arm64.zip
+   shasum -a 256 Cozy-Browser-1.1.0-macOS-arm64.zip
    ```
 
 3. 출처를 신뢰하고 값이 일치하면 **시스템 설정 → 개인정보 보호 및 보안**에서 해당 파일의 **그래도 열기** 버튼이 표시되는 경우에만 선택하세요. 버튼이 없다면 보안 설정을 변경하지 말고 위 Homebrew 설치 방법을 확인하세요.

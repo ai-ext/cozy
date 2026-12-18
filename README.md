@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./media/cozy.webp" alt="" width="94">
+  <img src="./media/cozy.webp" alt="Galpi, the Cozy app character" width="94">
 </p>
 <h1 align="center">Cozy</h1>
 <p align="center"><strong>English</strong> · <a href="./README.ko.md">한국어</a></p>
@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-Windows-x64.zip"><img src="./media/windows.en.png" width="234" alt="Download Cozy 1.0.5 for Windows x64 (ZIP)"></a>
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-macOS-arm64.zip"><img src="./media/macos.en.png" width="234" alt="Download Cozy 1.0.5 for macOS on Apple Silicon (ZIP)"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-Windows-x64.zip"><img src="./media/windows.en.png" width="234" alt="Download Cozy 1.1.0 for Windows x64 (ZIP)"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip"><img src="./media/macos.en.png" width="234" alt="Download Cozy 1.1.0 for macOS on Apple Silicon (ZIP)"></a>
 </p>
 
 <p align="center">
@@ -40,9 +40,9 @@ Missed a bubble? Open **Notifications**. Your results are still there even when 
 
 ## Install
 
-| Platform | How to install | What we checked in 1.0.5 |
+| Platform | How to install | What we checked in 1.1.0 |
 |---|---|---|
-| macOS on Apple Silicon | Homebrew or ZIP | Launched the ZIP build and upgraded and launched the Homebrew build |
+| macOS on Apple Silicon | Homebrew or ZIP | Launched the ZIP build and checked the version history |
 | Windows x64 | ZIP | Checked the archive, executable and shortcut. We haven't run this release on a Windows device. |
 
 Both ZIPs include the Node.js runtime Cozy needs. To connect an AI tool, see [First chat](#first-chat).
@@ -59,15 +59,21 @@ cozy
 
 The [Homebrew formula](./Formula/cozy.rb) checks the SHA-256 hash of the Mac ZIP. Next time, just run `cozy`.
 
+If Homebrew asks you to trust the formula, review its download URL and checksum. If you choose to trust it, run `brew trust ai-ext/cozy/cozy` and retry the installation.
+
 ### Windows and macOS ZIPs
 
 | Step | Windows x64 | macOS on Apple Silicon |
 |---|---|---|
-| 1. Download | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.0.5/Cozy-Browser-1.0.5-macOS-arm64.zip) |
+| 1. Download | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip) |
 | 2. Extract | Right-click the ZIP and choose **Extract All**. | Double-click the ZIP in Finder. |
-| 3. Launch | Double-click the `코지 실행` shortcut in the extracted folder. | Double-click `코지 실행.command` in the extracted folder. |
+| 3. Launch | Double-click the `코지 실행` shortcut in the extracted folder. | Double-click the Galpi icon named `코지.app` in the extracted folder. Use `코지 실행.command` if you want a terminal log. |
 
-The launcher name means “Run Cozy.” Cozy opens in your default browser. **Keep the terminal window open while you work.** To quit, press <kbd>Ctrl</kbd> + <kbd>C</kbd> in that window. If the browser doesn't open or macOS shows a warning, see [Installation and startup](#installation-and-startup).
+The launcher name means “Run Cozy.” Cozy opens in your default browser. **Keep the whole extracted folder together.** The Mac app needs the other files in that folder. It starts Cozy in the background. To stop it, open Terminal in the extracted folder and run `./node . --stop`. When using the Windows shortcut or Mac command file, keep the terminal window open and press <kbd>Ctrl</kbd> + <kbd>C</kbd> there to quit. If the browser doesn't open or macOS shows a warning, see [Installation and startup](#installation-and-startup).
+
+## New in 1.1.0
+
+Galpi is Cozy’s new app icon. Import a picture as your own pet, choose Mochi’s energy level, and try Hit mode with tools and combos. Background subagents keep working after the main reply, and handoff links now follow the conversation that wrote the file. See [the release notes](https://github.com/ai-ext/cozy/releases/tag/v1.1.0) for the full list. The illustrations and recordings below retain their original version captions.
 
 ## First chat
 
@@ -134,6 +140,8 @@ Open **Board** to see which tasks are running and which ones need your input. Cl
 
 In **Agent team**, each slime in the workroom represents an agent. Select one to see its assignment, status and conversation.
 
+When Claude starts background subagents, the input area shows the running count. Open it to inspect a task or stop one while the others continue. After completion, reopen results from the activity on that reply. If Cozy is restarted, interrupted tasks are marked as stopped.
+
 <img src="./media/team.en.gif" width="100%" alt="Select a slime in the workroom to see the agent’s role and progress.">
 
 ### Keep work moving
@@ -168,12 +176,16 @@ Click Mochi to pet the cat, or drag to move. **Right-click → Throw** lets you 
 
 | Mode | Release while moving quickly | Place Mochi precisely |
 |---|---|---|
-| **Normal** (default) | Mochi stops where you let go. | Release at the desired spot. |
+| **Normal** (default) | Mochi lands briefly and stays where you let go. | Release at the desired spot. |
 | **Rough** | A faster flick sends Mochi farther. Mochi bounces off walls and hops once on landing. | Pause briefly before letting go. |
 
 <p align="center"><img src="./media/mochi-throw.en.gif" width="100%" alt="The same drag in Normal and Rough. Mochi stops at the drop point in Normal and flies across the workspace in Rough."></p>
 
 <sub>Recorded in Cozy 1.0.5 with the same starting position and release speed. Mochi may move a little to avoid covering text or controls.</sub>
+
+Right-click Mochi and choose **Energy** to select **Calm**, **Normal** or **Lively**. Mochi can yawn, groom, dash and chase its tail while idle. **Hit mode** adds six tools, combos and a 30-second time attack. Press Esc to return to petting. Reduced motion suppresses the extra movement.
+
+In the pet window, choose **Choose a pet → Import a new pet** and add a PNG, JPEG or WebP. You can mark the face, upload a pose sheet or ask **Make poses with AI** to create one. AI pose generation sends the picture to the selected chat tool. Review the result before applying it. Imported pets are stored on this computer. Single-picture animation is approximate, and props may not line up with every pet.
 
 Change Mochi's size in the care menu. Under **Settings → Pet·team view**, you can rename Mochi, turn the meow on or off, or hide the pet.
 
@@ -183,7 +195,8 @@ Change Mochi's size in the care menu. Under **Settings → Pet·team view**, you
 
 1. Type `/mcp` and click **Manage MCP servers**, or open **Settings → MCP**.
 2. Choose **Provider** and **Scope**. For **Selected account**, choose a **Target account** you've added to Cozy.
-3. Enter the server name and configuration JSON for a single server. Click **Add MCP**, then run `/mcp` in a new chat to check the connection.
+3. Enter the server name and server URL, or configuration JSON for one server. Click **Add MCP**.
+4. Choose the account that will use the server, then use **Check connection and authenticate**. You can cancel sign-in and try again. Run `/mcp` in the chat to confirm which tools are available.
 
 | Scope | Where it applies | Where the configuration lives |
 |---|---|---|
@@ -205,6 +218,8 @@ Enter the name in **Server name**. In **Server configuration JSON**, paste the o
 
 </details>
 
+For Slack, use the official Slack plugin in Claude. Codex may need an OAuth app registered in advance. Follow the Slack connection help in Cozy. Entering a server URL alone does not create a Slack app or sign you in.
+
 Separate configuration directories don't sync automatically. A server may still need authorization for each account or approval for a project. See [MCP connections](#mcp-connections) for help.
 
 ## Claude Code Mode
@@ -225,8 +240,8 @@ In **Settings → Experimental features**, choose **Use CLI default**, **Off** o
 
 Cozy shows the installed CLI version, the model selected in the chat and the model Claude reported in its response. A model alias alone doesn't establish compatibility.
 
-- Cozy 1.0.5 checks for a native Claude Code build of 2.1.323 or later. Windows also needs Git for Windows. For the current requirements, see [Claude Code Mode](https://code.claude.com/docs/en/code-mode#requirements). Use a recent CLI for Cozy's non-interactive sessions.
-- The models listed in Cozy 1.0.5 are Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2. Availability depends on the CLI version, account, connection and organization policy.
+- Check the current [Claude Code Mode requirements](https://code.claude.com/docs/en/code-mode#requirements) and update Claude Code before enabling it. Windows also needs Git for Windows.
+- Check the installed CLI and the selected model under **Settings → General → Tool check** and in the chat. Availability depends on the CLI version, account, connection and organization policy.
 - When resuming, try to keep the same model, connection and Code Mode setting. Starting with [Claude Code 2.1.339](https://github.com/anthropics/claude-code/releases/tag/v2.1.339), resuming with Code Mode off can permanently switch a session to ordinary tools.
 - If the chat won't resume, read the error message. If Claude suggests compacting, run `/compact`. You can also switch back to the previous model. Cozy doesn't automatically resend a failed request.
 
@@ -238,11 +253,11 @@ Cozy shows the installed CLI version, the model selected in the chat and the mod
 
 - **Check for updates.** Open **Settings → Updates → Check for updates**. Choose **Open new version** to download a ZIP or pick a file under **Assets** on the [latest release](https://github.com/ai-ext/cozy/releases/latest).
 - **Homebrew.** Quit Cozy, run `brew update` and `brew upgrade ai-ext/cozy/cozy`, then start `cozy` again.
-- **ZIP.** Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal and extract the new ZIP into a **new folder**. Launch it under the same user account on the same computer to keep your chats and settings.
+- **ZIP.** Stop Cozy with <kbd>Ctrl</kbd> + <kbd>C</kbd> in its terminal. For the Mac background app, run `./node . --stop` from the old extracted folder. Extract the new ZIP into a **new folder**. Launch it under the same user account on the same computer to keep your chats and settings.
 
 ## Uninstall
 
-Finish any running tasks, then press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal to stop Cozy.
+Finish any running tasks, then press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal to stop Cozy. For the Mac background app, run `./node . --stop` from the extracted folder.
 
 - **Homebrew.** Run `brew uninstall ai-ext/cozy/cozy`.
 - **ZIP.** Delete the folder you extracted Cozy into. Leave your project folders in place.
@@ -273,11 +288,11 @@ The Mac ZIP hasn't been notarized by Apple. **If macOS says the file is damaged 
 
 If macOS can't verify the developer or check for malicious software, follow these steps.
 
-1. Confirm that you downloaded the ZIP from the [official release](https://github.com/ai-ext/cozy/releases/tag/v1.0.5).
-2. In the download folder, run the following command. Compare the result with the Mac entry in [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.0.5/SHA256SUMS). If the hashes differ, don't run the file.
+1. Confirm that you downloaded the ZIP from the [official release](https://github.com/ai-ext/cozy/releases/tag/v1.1.0).
+2. In the download folder, run the following command. Compare the result with the Mac entry in [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.1.0/SHA256SUMS). If the hashes differ, don't run the file.
 
    ```sh
-   shasum -a 256 Cozy-Browser-1.0.5-macOS-arm64.zip
+   shasum -a 256 Cozy-Browser-1.1.0-macOS-arm64.zip
    ```
 
 3. If you trust the source and the hashes match, go to **System Settings → Privacy & Security**. Select **Open Anyway** only if macOS offers it for this file. If the option is missing, leave your security settings unchanged and see the [Homebrew instructions](#macos-with-homebrew).

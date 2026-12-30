@@ -59,6 +59,17 @@ Closing the Mac window leaves ongoing replies running. Use <kbd>⌘</kbd> + <kbd
 
 The app is ad hoc signed and has not been notarized by Apple. Check the DMG against [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.2.0/SHA256SUMS). If macOS blocks the app, leave its security protections in place and see [Installation and startup](#installation-and-startup).
 
+#### Install with Homebrew
+
+Homebrew installs the same app from the same DMG and checks its SHA-256. Run these commands in Terminal. The first one is needed only once and must include the address.
+
+```sh
+brew tap ai-ext/cozy https://github.com/ai-ext/cozy.git
+brew install --cask ai-ext/cozy/cozy
+```
+
+Open **Cozy Tauri.app** from Applications. Homebrew does not change the app's signature, so macOS may still block it on first launch or after an upgrade. If you already copied the app from the DMG, see [Mac app installed from the DMG](#mac-app-installed-from-the-dmg) first.
+
 ### Windows x64
 
 1. Download the [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip).
@@ -69,7 +80,7 @@ Cozy opens in your default browser. Keep the whole extracted folder together and
 
 ### Previous Mac browser edition
 
-The [1.1.0 Mac browser ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip) and its [Homebrew formula](./Formula/cozy.rb) remain available. Homebrew continues to install that browser edition. It does not install the 1.2.0 Mac app. Download the DMG above to move to 1.2.0. There is no new Mac browser ZIP in this release.
+The [1.1.0 Mac browser ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip) remains available. Homebrew now installs the 1.2.0 Mac app instead. A browser edition you already installed with Homebrew stays in place but gets no further updates there. To move to the app, see [Switch from the Homebrew browser edition](#switch-from-the-homebrew-browser-edition). There is no new Mac browser ZIP in this release.
 
 ## New in 1.2.0
 
@@ -81,7 +92,7 @@ Search inside a chat, schedule recurring requests, and review clearer approval c
 
 Cozy also improves Mac memory use and Windows saving and shutdown. Version history now has different illustrations for 1.0, 1.1 and 1.2. See [the release notes](https://github.com/ai-ext/cozy/releases/tag/v1.2.0) for details. The illustrations and recordings below retain their original version captions.
 
-**Upgrading from 1.1.0?** On Mac, install the DMG and choose whether to import your browser data. On Windows, extract the new ZIP into a new folder. Supported installations can apply later releases in Cozy.
+**Upgrading from 1.1.0?** On Mac, install the app from the DMG or with Homebrew and choose whether to import your browser data. On Windows, extract the new ZIP into a new folder. Supported installations can apply later releases in Cozy.
 
 ## First chat
 
@@ -259,17 +270,59 @@ Cozy shows the installed CLI version, the model selected in the chat and the mod
 
 ## Update
 
-- **Mac from 1.1.0 or earlier.** Download the [1.2.0 DMG](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Tauri-1.2.0-macOS-arm64.dmg), copy **Cozy Tauri.app** to Applications and open it. The new app asks about importing browser data. Reconnect accounts and review schedules, bots and approval rules. Homebrew does not upgrade the browser edition to this app.
+- **Mac from 1.1.0 or earlier.** Download the [1.2.0 DMG](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Tauri-1.2.0-macOS-arm64.dmg), copy **Cozy Tauri.app** to Applications and open it. The new app asks about importing browser data. Reconnect accounts and review schedules, bots and approval rules. If you installed the browser edition with Homebrew, see [the steps below](#switch-from-the-homebrew-browser-edition).
 - **Windows from 1.1.0 or earlier.** Quit the old version, extract the [1.2.0 ZIP](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip) into a new folder and launch it under the same Windows user account to keep your chats and settings.
 - **Future releases from 1.2.0.** Open **Settings → Updates → Check for updates**. Supported Mac app and Windows ZIP installations can choose **Update now** or **Later**. Cozy verifies the downloaded file. Apply updates when running work has finished. Unsupported installation locations show a reason and the official release link.
+
+### Mac app installed with Homebrew
+
+Finish running work and quit with <kbd>⌘</kbd> + <kbd>Q</kbd> first. Then run these commands.
+
+```sh
+brew update
+brew upgrade --cask ai-ext/cozy/cozy
+```
+
+You can also update in Cozy. Homebrew checks the installed app's version and does not install the same version again.
+
+### Switch from the Homebrew browser edition
+
+`brew upgrade` does not turn the 1.1.0 browser edition into the app. Install the app separately, then remove the old edition.
+
+1. Finish running work and stop the browser edition with <kbd>Ctrl</kbd> + <kbd>C</kbd> in its terminal.
+2. Install the app.
+
+   ```sh
+   brew update
+   brew install --cask ai-ext/cozy/cozy
+   ```
+
+3. Open **Cozy Tauri.app**, choose whether to import your browser data, and check your chats and settings. Accounts, schedules, bots and approval rules need to be set up again.
+4. When you no longer need the browser edition, remove only that edition.
+
+   ```sh
+   brew uninstall --formula cozy
+   ```
+
+Do not use `brew uninstall ai-ext/cozy/cozy` for step 4. That name now refers to the new app and removes it.
+
+### Mac app installed from the DMG
+
+If **Cozy Tauri.app** is already in Applications, `brew install --cask` stops and leaves it unchanged. You can keep updating in Cozy without Homebrew. To manage it with Homebrew, first check that the version in **Settings → About** matches the one shown by `brew info --cask ai-ext/cozy/cozy`, then run this command.
+
+```sh
+brew install --cask --adopt ai-ext/cozy/cozy
+```
+
+This registers the app you have and does not replace it. If the app is older, update it in Cozy first. Homebrew would otherwise record it as current and skip the upgrade.
 
 ## Uninstall
 
 Finish running work first. Quit the Mac app with <kbd>⌘</kbd> + <kbd>Q</kbd>, or stop the Windows edition with <kbd>Ctrl</kbd> + <kbd>C</kbd> in its terminal.
 
-- **Mac app.** Remove **Cozy Tauri.app** from Applications.
+- **Mac app.** Remove **Cozy Tauri.app** from Applications. If you installed it with Homebrew, run `brew uninstall --cask ai-ext/cozy/cozy` instead.
 - **Windows ZIP.** Remove only the extracted Cozy folder. Keep your project folders.
-- **Previous Homebrew browser edition.** Quit it, then run `brew uninstall ai-ext/cozy/cozy` if you no longer need it. Keep its folder if it contains project worktrees.
+- **Previous Homebrew browser edition.** Quit it, then run `brew uninstall --formula cozy` if you no longer need it. Keep its folder if it contains project worktrees.
 
 Chats, settings and drafts stay in the edition's separate data folder. Check **Settings → About → Data folder → Open folder** and back up anything you need before removing data. Uninstalling Cozy does not remove MCP servers registered in your Claude or Codex settings.
 

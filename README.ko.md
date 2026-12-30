@@ -57,6 +57,17 @@ Mac 앱은 창을 닫아도 진행 중인 답을 이어 갑니다. 종료하려�
 
 앱은 ad hoc 서명을 사용하며 Apple 공증을 받지 않았습니다. DMG 파일의 SHA-256을 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.2.0/SHA256SUMS)와 비교하세요. macOS가 실행을 차단하면 보안 보호를 유지하고 [설치와 실행](#설치와-실행)을 확인하세요.
 
+#### Homebrew로 설치
+
+Homebrew도 같은 DMG를 받아 SHA-256을 확인하고 같은 앱을 설치합니다. 터미널에서 다음 명령을 실행하세요. 첫 명령은 처음 한 번만 필요하며 주소까지 입력해야 합니다.
+
+```sh
+brew tap ai-ext/cozy https://github.com/ai-ext/cozy.git
+brew install --cask ai-ext/cozy/cozy
+```
+
+Applications의 **Cozy Tauri.app**을 여세요. Homebrew로 설치해도 앱의 서명은 달라지지 않으므로 처음 켜거나 업그레이드한 뒤 macOS가 실행을 막을 수 있습니다. DMG에서 앱을 이미 옮겨 두었다면 [DMG로 직접 설치한 앱](#dmg로-직접-설치한-앱)을 먼저 확인하세요.
+
 ### Windows x64
 
 1. [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip)을 받습니다.
@@ -67,7 +78,7 @@ Mac 앱은 창을 닫아도 진행 중인 답을 이어 갑니다. 종료하려�
 
 ### 이전 Mac 브라우저판
 
-[1.1.0 Mac 브라우저 ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip)과 [Homebrew Formula](./Formula/cozy.rb)는 남아 있습니다. Homebrew는 계속 이전 브라우저판을 설치하며 1.2.0 Mac 앱을 설치하지 않습니다. 1.2.0으로 옮기려면 위 DMG를 직접 받으세요. 이번 판에는 새 Mac 브라우저 ZIP이 없습니다.
+[1.1.0 Mac 브라우저 ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip)은 계속 받을 수 있습니다. Homebrew는 이제 1.2.0 Mac 앱을 설치합니다. 이미 Homebrew로 설치한 브라우저판은 그대로 남지만 Homebrew에서 더는 새 판을 받지 않습니다. 앱으로 옮기려면 [Homebrew 브라우저판에서 앱으로 전환](#homebrew-브라우저판에서-앱으로-전환)을 확인하세요. 이번 판에는 새 Mac 브라우저 ZIP이 없습니다.
 
 ## 1.2.0에서 달라진 점
 
@@ -79,7 +90,7 @@ Mac 앱은 창을 닫아도 진행 중인 답을 이어 갑니다. 종료하려�
 
 Mac의 메모리 사용과 Windows의 저장·종료 문제도 다듬었습니다. 버전 기록에서는 1.0, 1.1, 1.2마다 다른 그림을 만날 수 있습니다. 전체 내용은 [버전 변경 이력](https://github.com/ai-ext/cozy/releases/tag/v1.2.0)에서 확인하세요. 아래 그림과 녹화에는 원래 촬영 버전 표시를 유지했습니다.
 
-**1.1.0에서 올리시나요?** Mac은 DMG 앱을 설치하고 브라우저 데이터를 가져올지 고르세요. Windows는 새 ZIP을 새 폴더에 풀어 실행하세요. 지원되는 설치판은 다음 버전부터 앱 안에서 업데이트할 수 있습니다.
+**1.1.0에서 올리시나요?** Mac은 DMG나 Homebrew로 앱을 설치하고 브라우저 데이터를 가져올지 고르세요. Windows는 새 ZIP을 새 폴더에 풀어 실행하세요. 지원되는 설치판은 다음 버전부터 앱 안에서 업데이트할 수 있습니다.
 
 ## 첫 대화
 
@@ -252,17 +263,59 @@ Slack은 Claude의 공식 Slack 플러그인으로 연결하세요. Codex는 미
 
 ## 업데이트
 
-- **Mac에서 1.1.0 이하를 쓰는 경우**　[1.2.0 DMG](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Tauri-1.2.0-macOS-arm64.dmg)를 받아 **Cozy Tauri.app**을 Applications로 옮겨 실행하세요. 새 앱에서 브라우저 데이터를 가져올지 묻습니다. 계정은 다시 연결하고 예약, 봇, 명령 허용 설정을 확인하세요. Homebrew는 브라우저판을 이 앱으로 올리지 않습니다.
+- **Mac에서 1.1.0 이하를 쓰는 경우**　[1.2.0 DMG](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Tauri-1.2.0-macOS-arm64.dmg)를 받아 **Cozy Tauri.app**을 Applications로 옮겨 실행하세요. 새 앱에서 브라우저 데이터를 가져올지 묻습니다. 계정은 다시 연결하고 예약, 봇, 명령 허용 설정을 확인하세요. 브라우저판을 Homebrew로 설치했다면 [아래 순서](#homebrew-브라우저판에서-앱으로-전환)를 따르세요.
 - **Windows에서 1.1.0 이하를 쓰는 경우**　기존 판을 종료하고 [1.2.0 ZIP](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip)을 새 폴더에 풀어 실행하세요. 같은 Windows 사용자 계정에서는 대화와 설정을 이어서 씁니다.
 - **1.2.0에서 다음 판 받기**　**설정 → 업데이트 → 업데이트 확인**에서 새 판을 확인하세요. 지원되는 Mac 앱·Windows ZIP 설치 위치에서는 **지금 업데이트**나 **나중에**를 고를 수 있습니다. 받은 파일을 검증하며 진행 중인 작업이 끝나야 적용할 수 있습니다. 지원되지 않는 설치 위치에서는 이유와 공식 릴리스 링크를 보여 줍니다.
+
+### Homebrew로 설치한 앱
+
+진행 중인 작업을 마치고 <kbd>⌘</kbd> + <kbd>Q</kbd>로 종료한 뒤 다음 명령을 실행하세요.
+
+```sh
+brew update
+brew upgrade --cask ai-ext/cozy/cozy
+```
+
+코지 안에서 업데이트해도 됩니다. Homebrew는 설치된 앱의 버전을 확인하므로 같은 버전을 다시 설치하지 않습니다.
+
+### Homebrew 브라우저판에서 앱으로 전환
+
+`brew upgrade`만으로는 1.1.0 브라우저판이 앱으로 바뀌지 않습니다. 앱을 따로 설치한 뒤 이전 판을 제거하세요.
+
+1. 진행 중인 작업을 마치고 브라우저판을 실행한 터미널에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 종료합니다.
+2. 앱을 설치합니다.
+
+   ```sh
+   brew update
+   brew install --cask ai-ext/cozy/cozy
+   ```
+
+3. **Cozy Tauri.app**을 열어 브라우저 데이터를 가져올지 고르고 대화와 설정을 확인합니다. 계정, 예약, 봇, 명령 허용 설정은 다시 해야 합니다.
+4. 브라우저판이 더 필요하지 않으면 그 판만 제거합니다.
+
+   ```sh
+   brew uninstall --formula cozy
+   ```
+
+4번에서 `brew uninstall ai-ext/cozy/cozy`를 쓰지 마세요. 이제 이 이름은 새 앱을 가리키므로 새 앱이 제거됩니다.
+
+### DMG로 직접 설치한 앱
+
+Applications에 **Cozy Tauri.app**이 이미 있으면 `brew install --cask`는 앱을 그대로 두고 멈춥니다. Homebrew 없이 코지 안에서 계속 업데이트해도 됩니다. Homebrew로 관리하려면 **설정 → 정보**의 버전이 `brew info --cask ai-ext/cozy/cozy`에 나온 버전과 같은지 확인한 뒤 다음 명령을 실행하세요.
+
+```sh
+brew install --cask --adopt ai-ext/cozy/cozy
+```
+
+이 명령은 지금 있는 앱을 등록할 뿐 바꾸지 않습니다. 앱이 이전 버전이면 코지 안에서 먼저 업데이트하세요. 그러지 않으면 Homebrew가 최신 버전으로 기록해 업그레이드를 건너뜁니다.
 
 ## 제거
 
 진행 중인 작업을 마친 뒤 Mac 앱은 <kbd>⌘</kbd> + <kbd>Q</kbd>로 종료하세요. Windows판은 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 종료합니다.
 
-- **Mac 앱**은 Applications의 **Cozy Tauri.app**을 제거하세요.
+- **Mac 앱**은 Applications의 **Cozy Tauri.app**을 제거하세요. Homebrew로 설치했다면 대신 `brew uninstall --cask ai-ext/cozy/cozy`를 실행하세요.
 - **Windows ZIP**은 압축을 풀었던 코지 실행 폴더만 삭제하고 프로젝트 폴더는 보관하세요.
-- **이전 Homebrew 브라우저판**이 더 필요하지 않으면 종료한 뒤 `brew uninstall ai-ext/cozy/cozy`로 제거할 수 있습니다. 해당 폴더 안에 프로젝트의 worktree가 있으면 보관하세요.
+- **이전 Homebrew 브라우저판**이 더 필요하지 않으면 종료한 뒤 `brew uninstall --formula cozy`로 제거할 수 있습니다. 해당 폴더 안에 프로젝트의 worktree가 있으면 보관하세요.
 
 대화와 설정, 초안은 각 판의 별도 데이터 폴더에 남습니다. 제거 전에 **설정 → 정보 → 데이터 폴더 → 폴더 열기**에서 위치를 확인하고 필요한 내용을 백업하세요. 코지를 제거해도 Claude와 Codex 사용자 설정에 추가한 MCP 서버는 남습니다.
 

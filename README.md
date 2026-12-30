@@ -49,6 +49,8 @@ Both downloads include the runtime Cozy needs. Connect your AI tool as described
 
 ### macOS on Apple Silicon
 
+Requires an Apple Silicon Mac with **macOS 13.5 or later**. Homebrew does not block installation on macOS 13.0–13.4, but a successful install does not guarantee that the app works on versions earlier than 13.5.
+
 1. Open `Cozy-Tauri-1.2.0-macOS-arm64.dmg`.
 2. Drag **Cozy Tauri.app** to **Applications**, then open it there. Eject the disk image after copying the app.
 3. On first launch, choose whether to import data from the browser edition. Quit the old edition before importing.

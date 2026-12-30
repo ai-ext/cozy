@@ -47,6 +47,8 @@
 
 ### macOS · Apple Silicon
 
+Apple Silicon Mac과 **macOS 13.5 이상**이 필요합니다. Homebrew는 macOS 13.0~13.4에서도 설치를 막지 않지만, 설치되더라도 13.5보다 낮은 버전에서는 작동을 보장하지 않습니다.
+
 1. `Cozy-Tauri-1.2.0-macOS-arm64.dmg`를 엽니다.
 2. **Cozy Tauri.app**을 **Applications**로 옮긴 뒤 그곳에서 실행하세요. 복사가 끝나면 디스크 이미지를 추출하세요.
 3. 처음 켤 때 브라우저판 데이터를 가져올지 고릅니다. 가져오기 전에 기존 브라우저판을 종료하세요.

@@ -298,7 +298,7 @@ You can also update in Cozy. Homebrew checks the installed app's version and doe
    ```
 
 3. Open **Cozy Tauri.app**, choose whether to import your browser data, and check your chats and settings. Accounts, schedules, bots and approval rules need to be set up again.
-4. When you no longer need the browser edition, remove only that edition.
+4. Run `git worktree list` in your projects. If a path contains `Cellar/cozy`, keep the browser edition because removing it deletes that folder. Otherwise, remove only that edition when you no longer need it.
 
    ```sh
    brew uninstall --formula cozy
@@ -308,13 +308,14 @@ Do not use `brew uninstall ai-ext/cozy/cozy` for step 4. That name now refers to
 
 ### Mac app installed from the DMG
 
-If **Cozy Tauri.app** is already in Applications, `brew install --cask` stops and leaves it unchanged. You can keep updating in Cozy without Homebrew. To manage it with Homebrew, first check that the version in **Settings → About** matches the one shown by `brew info --cask ai-ext/cozy/cozy`, then run this command.
+If **Cozy Tauri.app** is already in Applications, `brew install --cask` stops and leaves it unchanged. You can keep updating in Cozy without Homebrew. To manage it with Homebrew, first make sure **Settings → Updates** shows no newer version, then run these commands.
 
 ```sh
+brew tap ai-ext/cozy https://github.com/ai-ext/cozy.git
 brew install --cask --adopt ai-ext/cozy/cozy
 ```
 
-This registers the app you have and does not replace it. If the app is older, update it in Cozy first. Homebrew would otherwise record it as current and skip the upgrade.
+The last command registers the app you have and does not replace it. If the app is older, update it in Cozy first. Homebrew would otherwise record it as current and skip the upgrade.
 
 ## Uninstall
 

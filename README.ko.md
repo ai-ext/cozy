@@ -291,7 +291,7 @@ brew upgrade --cask ai-ext/cozy/cozy
    ```
 
 3. **Cozy Tauri.app**을 열어 브라우저 데이터를 가져올지 고르고 대화와 설정을 확인합니다. 계정, 예약, 봇, 명령 허용 설정은 다시 해야 합니다.
-4. 브라우저판이 더 필요하지 않으면 그 판만 제거합니다.
+4. 프로젝트에서 `git worktree list`를 실행합니다. `Cellar/cozy`가 들어간 경로가 나오면 제거할 때 그 폴더도 지워지므로 브라우저판을 남겨 두세요. 없고 브라우저판이 더 필요하지 않으면 그 판만 제거합니다.
 
    ```sh
    brew uninstall --formula cozy
@@ -301,13 +301,14 @@ brew upgrade --cask ai-ext/cozy/cozy
 
 ### DMG로 직접 설치한 앱
 
-Applications에 **Cozy Tauri.app**이 이미 있으면 `brew install --cask`는 앱을 그대로 두고 멈춥니다. Homebrew 없이 코지 안에서 계속 업데이트해도 됩니다. Homebrew로 관리하려면 **설정 → 정보**의 버전이 `brew info --cask ai-ext/cozy/cozy`에 나온 버전과 같은지 확인한 뒤 다음 명령을 실행하세요.
+Applications에 **Cozy Tauri.app**이 이미 있으면 `brew install --cask`는 앱을 그대로 두고 멈춥니다. Homebrew 없이 코지 안에서 계속 업데이트해도 됩니다. Homebrew로 관리하려면 **설정 → 업데이트**에서 새 판이 없는지 확인한 뒤 다음 명령을 실행하세요.
 
 ```sh
+brew tap ai-ext/cozy https://github.com/ai-ext/cozy.git
 brew install --cask --adopt ai-ext/cozy/cozy
 ```
 
-이 명령은 지금 있는 앱을 등록할 뿐 바꾸지 않습니다. 앱이 이전 버전이면 코지 안에서 먼저 업데이트하세요. 그러지 않으면 Homebrew가 최신 버전으로 기록해 업그레이드를 건너뜁니다.
+마지막 명령은 지금 있는 앱을 등록할 뿐 바꾸지 않습니다. 앱이 이전 버전이면 코지 안에서 먼저 업데이트하세요. 그러지 않으면 Homebrew가 최신 버전으로 기록해 업그레이드를 건너뜁니다.
 
 ## 제거
 

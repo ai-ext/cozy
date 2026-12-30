@@ -5,13 +5,13 @@
 <p align="center"><a href="./README.md">English</a> · <strong>한국어</strong></p>
 
 <p align="center">
-  <strong>Claude Code와 Codex 대화를 한 브라우저에서 이어가세요.</strong><br>
+  <strong>Claude Code와 Codex 대화를 코지에서 이어가세요.</strong><br>
   다른 탭에서 일하다가도 알림을 누르면 답변이 도착한 대화로 돌아갑니다.
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.1.0 ZIP 다운로드"></a>
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip"><img src="./media/macos.webp" width="234" alt="macOS Apple Silicon용 Cozy 1.1.0 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip"><img src="./media/windows.webp" width="234" alt="Windows x64용 Cozy 1.2.0 ZIP 다운로드"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Tauri-1.2.0-macOS-arm64.dmg"><strong>macOS Apple Silicon용 Cozy 1.2.0 앱 · DMG 다운로드</strong></a>
 </p>
 
 <p align="center">
@@ -38,40 +38,48 @@
 
 ## 설치
 
-| 운영체제 | 설치 방법 | 1.1.0 확인 범위 |
+| 운영체제 | 다운로드 | 실행 환경 |
 |---|---|---|
-| macOS · Apple Silicon | Homebrew 또는 ZIP | ZIP 실행과 버전 이력 표시 확인 |
-| Windows x64 | ZIP | ZIP 구성, 실행 파일과 바로가기 검사. Windows 실기기 실행은 미확인 |
+| macOS · Apple Silicon | [Cozy 1.2.0 DMG](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Tauri-1.2.0-macOS-arm64.dmg) | 독립 Mac 앱 |
+| Windows x64 | [Cozy 1.2.0 ZIP](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip) | 기본 브라우저 |
 
-두 ZIP에는 코지를 실행할 Node.js가 포함됩니다. 대화에 사용할 AI 도구는 [첫 대화](#첫-대화)에서 연결하세요.
+두 배포본에는 코지를 실행할 런타임이 포함됩니다. 대화에 사용할 AI 도구는 [첫 대화](#첫-대화)에서 연결하세요.
 
-### macOS · Homebrew
+### macOS · Apple Silicon
 
-터미널에서 아래 명령을 순서대로 실행하세요. 첫 두 줄은 처음 설치할 때만 필요합니다.
+1. `Cozy-Tauri-1.2.0-macOS-arm64.dmg`를 엽니다.
+2. **Cozy Tauri.app**을 **Applications**로 옮긴 뒤 그곳에서 실행하세요. 복사가 끝나면 디스크 이미지를 추출하세요.
+3. 처음 켤 때 브라우저판 데이터를 가져올지 고릅니다. 가져오기 전에 기존 브라우저판을 종료하세요.
 
-```sh
-brew tap ai-ext/cozy https://github.com/ai-ext/cozy.git
-brew install ai-ext/cozy/cozy
-cozy
-```
+Mac 앱은 별도 데이터 폴더를 씁니다. 대화, 공통 설정, 입력창 초안, 복구 자료, 첨부와 로컬 사용량 기록을 가져올 수 있습니다. 브라우저판 원본은 그대로 남고, 앱의 데이터 폴더에 이미 있는 파일은 건너뜁니다. 계정과 로그인 정보, 명령 허용 기록, 예약과 봇은 가져오지 않습니다. 앱에서 다시 로그인하고 해당 설정을 확인하세요. 편집기에서 저장하지 않은 글도 가져오지 않습니다. 기존 브라우저 폴더 안에 프로젝트의 worktree가 있으면 그 폴더를 보관하세요.
 
-이 저장소에서 관리하는 [설치 파일](./Formula/cozy.rb)이 Mac용 ZIP의 SHA-256을 확인합니다. 다음부터는 터미널에서 `cozy`를 실행하세요.
+Mac 앱은 창을 닫아도 진행 중인 답을 이어 갑니다. 종료하려면 <kbd>⌘</kbd> + <kbd>Q</kbd>를 누르세요.
 
-Homebrew가 별도 신뢰 확인을 요청하면 [Formula](./Formula/cozy.rb)의 다운로드 주소와 체크섬을 검토하세요. 신뢰하기로 했다면 `brew trust ai-ext/cozy/cozy`를 실행한 뒤 설치를 다시 시도할 수 있습니다.
+앱은 ad hoc 서명을 사용하며 Apple 공증을 받지 않았습니다. DMG 파일의 SHA-256을 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.2.0/SHA256SUMS)와 비교하세요. macOS가 실행을 차단하면 보안 보호를 유지하고 [설치와 실행](#설치와-실행)을 확인하세요.
 
-### Windows · macOS ZIP
+### Windows x64
 
-| 순서 | Windows x64 | macOS · Apple Silicon |
-|---|---|---|
-| 1. 다운로드 | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip) |
-| 2. 압축 풀기 | ZIP을 오른쪽 클릭하고 **모두 압축 풀기** | Finder에서 ZIP을 두 번 클릭 |
-| 3. 실행 | 폴더 안의 **코지 실행** 바로가기를 두 번 클릭 | 폴더 안에서 갈피 아이콘의 **코지.app**를 두 번 클릭. 실행 로그가 필요하면 **코지 실행.command** 사용 |
+1. [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip)을 받습니다.
+2. ZIP을 오른쪽 클릭하고 **모두 압축 풀기**를 고릅니다.
+3. 압축을 푼 폴더의 **코지 실행** 바로가기를 엽니다.
 
-기본 브라우저에 코지가 열립니다. **압축을 푼 폴더 전체를 함께 보관하세요.** Mac의 코지.app은 같은 폴더의 파일을 이용해 백그라운드로 실행합니다. 종료하려면 해당 폴더에서 터미널을 열고 `./node . --stop`을 실행하세요. Windows 바로가기나 Mac 명령 파일을 쓸 때는 실행 창을 열어 두고, 끝낼 때 <kbd>Ctrl</kbd> + <kbd>C</kbd>를 누르세요. 브라우저가 열리지 않거나 Mac에서 경고가 나오면 [설치와 실행](#설치와-실행)을 확인하세요.
+기본 브라우저에 코지가 열립니다. 압축을 푼 폴더 전체를 함께 보관하고 실행 창을 열어 두세요. 종료하려면 그 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>를 누르세요. 브라우저가 열리지 않으면 [설치와 실행](#설치와-실행)을 확인하세요.
 
-## 1.1.0에서 달라진 점
+### 이전 Mac 브라우저판
 
-앱 대표 아이콘이 갈피로 바뀌었습니다. 내 그림을 펫으로 가져오고, 모찌의 활발함을 고르거나 도구와 콤보가 있는 줘 패기 모드로 놀 수 있습니다. 메인 답변 뒤에도 서브에이전트가 계속 일하며, 인계 연결은 파일을 실제로 작성한 대화를 찾습니다. 전체 목록은 [버전 변경 이력](https://github.com/ai-ext/cozy/releases/tag/v1.1.0)에서 확인하세요. 아래 그림과 녹화에는 원래 촬영 버전 표시를 유지했습니다.
+[1.1.0 Mac 브라우저 ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip)과 [Homebrew Formula](./Formula/cozy.rb)는 남아 있습니다. Homebrew는 계속 이전 브라우저판을 설치하며 1.2.0 Mac 앱을 설치하지 않습니다. 1.2.0으로 옮기려면 위 DMG를 직접 받으세요. 이번 판에는 새 Mac 브라우저 ZIP이 없습니다.
+
+## 1.2.0에서 달라진 점
+
+<p align="center"><img src="./media/cozy-release-flight.webp" width="420" alt="모찌와 동면쥐가 보라색 종이비행기를 타고 함께 날아갑니다."></p>
+
+보드에 적은 요청자, 마감, 원본 링크가 대화로 이어집니다. **현황으로 보기**에서는 여러 폴더의 대화를 모아 보고 카드에서 질문에 답하거나 명령을 이번만 허용할 수 있습니다. 프로젝트와 묶음마다 Claude와 Codex의 기본 계정도 정할 수 있습니다.
+
+열린 대화 안에서 검색하고, 반복할 요청을 예약하고, 승인 카드에서 실행 대상과 사유를 확인하세요. 대화 목록에서 새로 만든 PR과 프로젝트 서버를 열 수 있습니다. 펫 가져오기를 이어서 하거나 저장한 펫의 얼굴과 포즈를 고치고, 요청자 캐릭터와 화해한 뒤 할 일을 시작할 수도 있습니다.
+
+Mac의 메모리 사용과 Windows의 저장·종료 문제도 다듬었습니다. 버전 기록에서는 1.0, 1.1, 1.2마다 다른 그림을 만날 수 있습니다. 전체 내용은 [버전 변경 이력](https://github.com/ai-ext/cozy/releases/tag/v1.2.0)에서 확인하세요. 아래 그림과 녹화에는 원래 촬영 버전 표시를 유지했습니다.
+
+**1.1.0에서 올리시나요?** Mac은 DMG 앱을 설치하고 브라우저 데이터를 가져올지 고르세요. Windows는 새 ZIP을 새 폴더에 풀어 실행하세요. 지원되는 설치판은 다음 버전부터 앱 안에서 업데이트할 수 있습니다.
 
 ## 첫 대화
 
@@ -244,18 +252,19 @@ Slack은 Claude의 공식 Slack 플러그인으로 연결하세요. Codex는 미
 
 ## 업데이트
 
-- **업데이트 확인**　**설정 → 업데이트 → 업데이트 확인**에서 이 저장소의 정식 릴리스를 확인하세요. **새 버전 열기**로 ZIP을 받거나 [최신 릴리스](https://github.com/ai-ext/cozy/releases/latest)의 **Assets**에서 파일을 고를 수 있습니다.
-- **Homebrew 업데이트**　코지를 종료하고 `brew update`와 `brew upgrade ai-ext/cozy/cozy`를 차례로 실행한 뒤 `cozy`로 다시 여세요.
-- **ZIP 업데이트**　기존 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 코지를 종료하고(Mac 백그라운드 앱은 기존 폴더에서 `./node . --stop` 실행) 새 ZIP을 **새 폴더**에 풀어 실행하세요. 같은 컴퓨터의 같은 사용자 계정에서는 대화와 설정을 이어서 씁니다.
+- **Mac에서 1.1.0 이하를 쓰는 경우**　[1.2.0 DMG](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Tauri-1.2.0-macOS-arm64.dmg)를 받아 **Cozy Tauri.app**을 Applications로 옮겨 실행하세요. 새 앱에서 브라우저 데이터를 가져올지 묻습니다. 계정은 다시 연결하고 예약, 봇, 명령 허용 설정을 확인하세요. Homebrew는 브라우저판을 이 앱으로 올리지 않습니다.
+- **Windows에서 1.1.0 이하를 쓰는 경우**　기존 판을 종료하고 [1.2.0 ZIP](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip)을 새 폴더에 풀어 실행하세요. 같은 Windows 사용자 계정에서는 대화와 설정을 이어서 씁니다.
+- **1.2.0에서 다음 판 받기**　**설정 → 업데이트 → 업데이트 확인**에서 새 판을 확인하세요. 지원되는 Mac 앱·Windows ZIP 설치 위치에서는 **지금 업데이트**나 **나중에**를 고를 수 있습니다. 받은 파일을 검증하며 진행 중인 작업이 끝나야 적용할 수 있습니다. 지원되지 않는 설치 위치에서는 이유와 공식 릴리스 링크를 보여 줍니다.
 
 ## 제거
 
-진행 중인 작업을 마치고 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 코지를 종료하세요. Mac 백그라운드 앱은 기존 폴더에서 `./node . --stop`으로 종료합니다.
+진행 중인 작업을 마친 뒤 Mac 앱은 <kbd>⌘</kbd> + <kbd>Q</kbd>로 종료하세요. Windows판은 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 종료합니다.
 
-- **Homebrew**로 설치했다면 `brew uninstall ai-ext/cozy/cozy`를 실행하세요.
-- **ZIP**으로 설치했다면 압축을 풀었던 코지 실행 폴더만 삭제하세요. 작업 중인 프로젝트 폴더는 그대로 두세요.
+- **Mac 앱**은 Applications의 **Cozy Tauri.app**을 제거하세요.
+- **Windows ZIP**은 압축을 풀었던 코지 실행 폴더만 삭제하고 프로젝트 폴더는 보관하세요.
+- **이전 Homebrew 브라우저판**이 더 필요하지 않으면 종료한 뒤 `brew uninstall ai-ext/cozy/cozy`로 제거할 수 있습니다. 해당 폴더 안에 프로젝트의 worktree가 있으면 보관하세요.
 
-대화와 설정, 초안은 별도 데이터 폴더에 남습니다. 제거 전에 **설정 → 정보 → 데이터 폴더 → 폴더 열기**에서 위치를 확인하고 필요한 내용을 백업하세요. 코지를 제거해도 Claude와 Codex 사용자 설정에 추가한 MCP 서버는 남습니다.
+대화와 설정, 초안은 각 판의 별도 데이터 폴더에 남습니다. 제거 전에 **설정 → 정보 → 데이터 폴더 → 폴더 열기**에서 위치를 확인하고 필요한 내용을 백업하세요. 코지를 제거해도 Claude와 Codex 사용자 설정에 추가한 MCP 서버는 남습니다.
 
 ## 문제 해결
 
@@ -277,41 +286,26 @@ Slack은 Claude의 공식 Slack 플러그인으로 연결하세요. Codex는 미
 <details>
 <summary><strong>Mac에서 처음 열 때 경고가 나오나요?</strong></summary>
 
-코지 ZIP은 Apple 공증을 받지 않았습니다. **파일이 손상되었거나 Mac을 손상시킨다는 경고라면 실행을 중단하세요.**
+Cozy Tauri.app은 ad hoc 서명을 사용하며 Apple 공증을 받지 않았습니다. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.2.0)에서 DMG를 받고 SHA-256을 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.2.0/SHA256SUMS)와 비교하세요.
 
-개발자 또는 악성 소프트웨어 여부를 확인할 수 없다는 경고라면 다음 순서로 확인하세요.
+```sh
+shasum -a 256 Cozy-Tauri-1.2.0-macOS-arm64.dmg
+```
 
-1. [공식 릴리스](https://github.com/ai-ext/cozy/releases/tag/v1.1.0)에서 받은 ZIP인지 확인하세요.
-2. ZIP이 있는 폴더에서 아래 명령을 실행하고, 결과를 [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.1.0/SHA256SUMS)의 Mac 파일 값과 비교하세요. 값이 다르면 실행하지 마세요.
-
-   ```sh
-   shasum -a 256 Cozy-Browser-1.1.0-macOS-arm64.zip
-   ```
-
-3. 출처를 신뢰하고 값이 일치하면 **시스템 설정 → 개인정보 보호 및 보안**에서 해당 파일의 **그래도 열기** 버튼이 표시되는 경우에만 선택하세요. 버튼이 없다면 보안 설정을 변경하지 말고 위 Homebrew 설치 방법을 확인하세요.
-
-[Apple의 Mac 앱 실행 안내](https://support.apple.com/ko-kr/102445)
+값이 다르거나 macOS가 파일 손상 또는 악성 소프트웨어를 알리면 실행을 중단하세요. 실행이 차단되면 보안 보호를 유지하고 [정확한 오류 메시지를 알려 주세요](https://github.com/ai-ext/cozy/issues). [Apple의 앱 보안 안내](https://support.apple.com/ko-kr/102445)에서 경고의 의미를 확인할 수 있습니다.
 
 </details>
 
 <details>
-<summary><strong>브라우저가 열리지 않나요?</strong></summary>
+<summary><strong>Windows에서 브라우저가 열리지 않나요?</strong></summary>
 
-실행 창에 표시된 `http://127.0.0.1`로 시작하는 주소를 포트 번호까지 복사해 브라우저에서 여세요.
-
-실행 창도 뜨지 않으면 압축을 푼 폴더에서 직접 실행해 보세요.
-
-**Windows · PowerShell**
+Windows 실행 창에 표시된 `http://127.0.0.1`로 시작하는 주소를 포트 번호까지 복사해 브라우저에서 여세요. 실행 창도 뜨지 않으면 압축을 푼 폴더에서 PowerShell을 열고 다음 명령을 실행하세요.
 
 ```powershell
 .\node.exe .
 ```
 
-**macOS · 터미널**
-
-```sh
-./node .
-```
+Mac에서는 Applications의 **Cozy Tauri.app**을 실행하세요. 자체 창으로 열리며 브라우저 탭이나 터미널 명령이 필요하지 않습니다.
 
 </details>
 
@@ -319,4 +313,4 @@ Slack은 Claude의 공식 Slack 플러그인으로 연결하세요. Codex는 미
 
 [Issues](https://github.com/ai-ext/cozy/issues)에 남겨 주세요. 오류를 알릴 때는 **설정 → 정보 → 버전 정보 복사**로 가져온 버전과 운영체제, 재현 순서를 적어 주세요. 공개 글에 화면이나 로그를 첨부하기 전에 개인 정보와 비밀값을 가려 주세요.
 
-<p align="center"><img src="./media/cozy-release.webp" width="118" alt=""></p>
+<p align="center"><img src="./media/cozy-release-letter.webp" width="180" alt="종이비행기를 건넵니다."> <img src="./media/cozy-release-flight.webp" width="180" alt="모찌와 동면쥐가 함께 날아갑니다."></p>

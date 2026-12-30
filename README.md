@@ -5,13 +5,13 @@
 <p align="center"><strong>English</strong> · <a href="./README.ko.md">한국어</a></p>
 
 <p align="center">
-  <strong>Use Claude Code and Codex side by side in your browser.</strong><br>
+  <strong>Use Claude Code and Codex side by side in Cozy.</strong><br>
   Work in another tab while a task runs. When the answer arrives, click the notification to jump straight to it.
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-Windows-x64.zip"><img src="./media/windows.en.png" width="234" alt="Download Cozy 1.1.0 for Windows x64 (ZIP)"></a>
-  <a href="https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip"><img src="./media/macos.en.png" width="234" alt="Download Cozy 1.1.0 for macOS on Apple Silicon (ZIP)"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip"><img src="./media/windows.en.png" width="234" alt="Download Cozy 1.2.0 for Windows x64 (ZIP)"></a>
+  <a href="https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Tauri-1.2.0-macOS-arm64.dmg"><strong>Download Cozy 1.2.0 for macOS · Apple Silicon · DMG</strong></a>
 </p>
 
 <p align="center">
@@ -40,40 +40,48 @@ Missed a bubble? Open **Notifications**. Your results are still there even when 
 
 ## Install
 
-| Platform | How to install | What we checked in 1.1.0 |
+| Platform | Download | Runs in |
 |---|---|---|
-| macOS on Apple Silicon | Homebrew or ZIP | Launched the ZIP build and checked the version history |
-| Windows x64 | ZIP | Checked the archive, executable and shortcut. We haven't run this release on a Windows device. |
+| macOS on Apple Silicon | [Cozy 1.2.0 DMG](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Tauri-1.2.0-macOS-arm64.dmg) | A standalone Mac app |
+| Windows x64 | [Cozy 1.2.0 ZIP](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip) | Your default browser |
 
-Both ZIPs include the Node.js runtime Cozy needs. To connect an AI tool, see [First chat](#first-chat).
+Both downloads include the runtime Cozy needs. Connect your AI tool as described in [First chat](#first-chat).
 
-### macOS with Homebrew
+### macOS on Apple Silicon
 
-Run these commands in Terminal. You only need the first two the first time you install Cozy.
+1. Open `Cozy-Tauri-1.2.0-macOS-arm64.dmg`.
+2. Drag **Cozy Tauri.app** to **Applications**, then open it there. Eject the disk image after copying the app.
+3. On first launch, choose whether to import data from the browser edition. Quit the old edition before importing.
 
-```sh
-brew tap ai-ext/cozy https://github.com/ai-ext/cozy.git
-brew install ai-ext/cozy/cozy
-cozy
-```
+The Mac app has its own data folder. The import can copy chats, common settings, composer drafts, recovery data, attachments and local usage records. It keeps the browser edition's original data and skips files already present in the app's profile. Accounts, sign-in credentials, approval rules, schedules and bots are not imported. Sign in again and review those settings in the app. Unsaved editor text is not imported. Keep the old browser folder if your projects use worktrees created inside it.
 
-The [Homebrew formula](./Formula/cozy.rb) checks the SHA-256 hash of the Mac ZIP. Next time, just run `cozy`.
+Closing the Mac window leaves ongoing replies running. Use <kbd>⌘</kbd> + <kbd>Q</kbd> to quit.
 
-If Homebrew asks you to trust the formula, review its download URL and checksum. If you choose to trust it, run `brew trust ai-ext/cozy/cozy` and retry the installation.
+The app is ad hoc signed and has not been notarized by Apple. Check the DMG against [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.2.0/SHA256SUMS). If macOS blocks the app, leave its security protections in place and see [Installation and startup](#installation-and-startup).
 
-### Windows and macOS ZIPs
+### Windows x64
 
-| Step | Windows x64 | macOS on Apple Silicon |
-|---|---|---|
-| 1. Download | [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-Windows-x64.zip) | [Mac ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip) |
-| 2. Extract | Right-click the ZIP and choose **Extract All**. | Double-click the ZIP in Finder. |
-| 3. Launch | Double-click the `코지 실행` shortcut in the extracted folder. | Double-click the Galpi icon named `코지.app` in the extracted folder. Use `코지 실행.command` if you want a terminal log. |
+1. Download the [Windows ZIP](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip).
+2. Right-click the ZIP and choose **Extract All**.
+3. Open the **코지 실행** shortcut in the extracted folder. Its name means “Run Cozy.”
 
-The launcher name means “Run Cozy.” Cozy opens in your default browser. **Keep the whole extracted folder together.** The Mac app needs the other files in that folder. It starts Cozy in the background. To stop it, open Terminal in the extracted folder and run `./node . --stop`. When using the Windows shortcut or Mac command file, keep the terminal window open and press <kbd>Ctrl</kbd> + <kbd>C</kbd> there to quit. If the browser doesn't open or macOS shows a warning, see [Installation and startup](#installation-and-startup).
+Cozy opens in your default browser. Keep the whole extracted folder together and leave the terminal window open. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> there to quit. If the browser does not open, see [Installation and startup](#installation-and-startup).
 
-## New in 1.1.0
+### Previous Mac browser edition
 
-Galpi is Cozy’s new app icon. Import a picture as your own pet, choose Mochi’s energy level, and try Hit mode with tools and combos. Background subagents keep working after the main reply, and handoff links now follow the conversation that wrote the file. See [the release notes](https://github.com/ai-ext/cozy/releases/tag/v1.1.0) for the full list. The illustrations and recordings below retain their original version captions.
+The [1.1.0 Mac browser ZIP](https://github.com/ai-ext/cozy/releases/download/v1.1.0/Cozy-Browser-1.1.0-macOS-arm64.zip) and its [Homebrew formula](./Formula/cozy.rb) remain available. Homebrew continues to install that browser edition. It does not install the 1.2.0 Mac app. Download the DMG above to move to 1.2.0. There is no new Mac browser ZIP in this release.
+
+## New in 1.2.0
+
+<p align="center"><img src="./media/cozy-release-flight.webp" width="420" alt="Mochi and the dormouse fly together on a purple paper plane."></p>
+
+Carry a task's requester, due date and source link from the board into its chat. Use **Fleet view** to see chats across folders and answer questions or approve a command once from a card. Project and group defaults let you choose which Claude or Codex account to use.
+
+Search inside a chat, schedule recurring requests, and review clearer approval cards. Open new pull requests and project servers from the chat list. Resume pet imports, adjust a saved pet's face and poses, and make peace with a requester character to start the task.
+
+Cozy also improves Mac memory use and Windows saving and shutdown. Version history now has different illustrations for 1.0, 1.1 and 1.2. See [the release notes](https://github.com/ai-ext/cozy/releases/tag/v1.2.0) for details. The illustrations and recordings below retain their original version captions.
+
+**Upgrading from 1.1.0?** On Mac, install the DMG and choose whether to import your browser data. On Windows, extract the new ZIP into a new folder. Supported installations can apply later releases in Cozy.
 
 ## First chat
 
@@ -251,18 +259,19 @@ Cozy shows the installed CLI version, the model selected in the chat and the mod
 
 ## Update
 
-- **Check for updates.** Open **Settings → Updates → Check for updates**. Choose **Open new version** to download a ZIP or pick a file under **Assets** on the [latest release](https://github.com/ai-ext/cozy/releases/latest).
-- **Homebrew.** Quit Cozy, run `brew update` and `brew upgrade ai-ext/cozy/cozy`, then start `cozy` again.
-- **ZIP.** Stop Cozy with <kbd>Ctrl</kbd> + <kbd>C</kbd> in its terminal. For the Mac background app, run `./node . --stop` from the old extracted folder. Extract the new ZIP into a **new folder**. Launch it under the same user account on the same computer to keep your chats and settings.
+- **Mac from 1.1.0 or earlier.** Download the [1.2.0 DMG](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Tauri-1.2.0-macOS-arm64.dmg), copy **Cozy Tauri.app** to Applications and open it. The new app asks about importing browser data. Reconnect accounts and review schedules, bots and approval rules. Homebrew does not upgrade the browser edition to this app.
+- **Windows from 1.1.0 or earlier.** Quit the old version, extract the [1.2.0 ZIP](https://github.com/ai-ext/cozy/releases/download/v1.2.0/Cozy-Browser-1.2.0-Windows-x64.zip) into a new folder and launch it under the same Windows user account to keep your chats and settings.
+- **Future releases from 1.2.0.** Open **Settings → Updates → Check for updates**. Supported Mac app and Windows ZIP installations can choose **Update now** or **Later**. Cozy verifies the downloaded file. Apply updates when running work has finished. Unsupported installation locations show a reason and the official release link.
 
 ## Uninstall
 
-Finish any running tasks, then press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal to stop Cozy. For the Mac background app, run `./node . --stop` from the extracted folder.
+Finish running work first. Quit the Mac app with <kbd>⌘</kbd> + <kbd>Q</kbd>, or stop the Windows edition with <kbd>Ctrl</kbd> + <kbd>C</kbd> in its terminal.
 
-- **Homebrew.** Run `brew uninstall ai-ext/cozy/cozy`.
-- **ZIP.** Delete the folder you extracted Cozy into. Leave your project folders in place.
+- **Mac app.** Remove **Cozy Tauri.app** from Applications.
+- **Windows ZIP.** Remove only the extracted Cozy folder. Keep your project folders.
+- **Previous Homebrew browser edition.** Quit it, then run `brew uninstall ai-ext/cozy/cozy` if you no longer need it. Keep its folder if it contains project worktrees.
 
-Chats, settings and drafts stay in a separate data folder. Before uninstalling, go to **Settings → About → Data folder → Open folder** and back up anything you want to keep. Servers added to the user settings for Claude or Codex remain registered after you uninstall Cozy.
+Chats, settings and drafts stay in the edition's separate data folder. Check **Settings → About → Data folder → Open folder** and back up anything you need before removing data. Uninstalling Cozy does not remove MCP servers registered in your Claude or Codex settings.
 
 ## Troubleshooting
 
@@ -284,41 +293,26 @@ After browser authentication, Cozy checks the connection again. If the browser d
 <details>
 <summary><strong>Why does macOS show a warning the first time I open Cozy?</strong></summary>
 
-The Mac ZIP hasn't been notarized by Apple. **If macOS says the file is damaged or will harm your Mac, stop.**
+Cozy Tauri.app is ad hoc signed and has not been notarized by Apple. Download the DMG from the [official release](https://github.com/ai-ext/cozy/releases/tag/v1.2.0) and compare its SHA-256 with [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.2.0/SHA256SUMS).
 
-If macOS can't verify the developer or check for malicious software, follow these steps.
+```sh
+shasum -a 256 Cozy-Tauri-1.2.0-macOS-arm64.dmg
+```
 
-1. Confirm that you downloaded the ZIP from the [official release](https://github.com/ai-ext/cozy/releases/tag/v1.1.0).
-2. In the download folder, run the following command. Compare the result with the Mac entry in [SHA256SUMS](https://github.com/ai-ext/cozy/releases/download/v1.1.0/SHA256SUMS). If the hashes differ, don't run the file.
-
-   ```sh
-   shasum -a 256 Cozy-Browser-1.1.0-macOS-arm64.zip
-   ```
-
-3. If you trust the source and the hashes match, go to **System Settings → Privacy & Security**. Select **Open Anyway** only if macOS offers it for this file. If the option is missing, leave your security settings unchanged and see the [Homebrew instructions](#macos-with-homebrew).
-
-[Apple's guide to opening apps on a Mac](https://support.apple.com/en-us/102445)
+If the hash differs or macOS reports damage or malware, stop. If macOS blocks launch, keep its security protections in place and [report the exact message](https://github.com/ai-ext/cozy/issues). [Apple's app security guidance](https://support.apple.com/en-us/102445) explains these warnings.
 
 </details>
 
 <details>
-<summary><strong>The browser didn't open. How do I start Cozy?</strong></summary>
+<summary><strong>The Windows browser did not open. How do I start Cozy?</strong></summary>
 
-Copy the full address starting with `http://127.0.0.1` from the terminal, including the port number, and open it in your browser.
-
-If no terminal window appeared, open a terminal in the extracted folder and start Cozy manually.
-
-**Windows · PowerShell**
+Copy the full address starting with `http://127.0.0.1` from the Windows terminal, including the port number, and open it in your browser. If no terminal appeared, open PowerShell in the extracted folder and run the following command.
 
 ```powershell
 .\node.exe .
 ```
 
-**macOS · Terminal**
-
-```sh
-./node .
-```
+On Mac, launch **Cozy Tauri.app** from Applications. It opens its own window and does not need a browser tab or a terminal command.
 
 </details>
 
@@ -326,4 +320,4 @@ If no terminal window appeared, open a terminal in the extracted folder and star
 
 [Open an issue](https://github.com/ai-ext/cozy/issues) with the steps to reproduce the problem, your operating system and the Cozy version. Use **Settings → About → Copy version info** to collect version details. Remove personal information and secrets from screenshots and logs before posting.
 
-<p align="center"><img src="./media/cozy-release.webp" width="118" alt=""></p>
+<p align="center"><img src="./media/cozy-release-letter.webp" width="180" alt="The paper plane changes hands."> <img src="./media/cozy-release-flight.webp" width="180" alt="Mochi and the dormouse fly together."></p>
